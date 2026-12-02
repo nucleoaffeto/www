@@ -18,7 +18,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout não suporta repositórios SHA-256; clonamos direto com git.
+      - name: Checkout
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh repo clone "${{ github.repository }}" . -- --depth 1 --branch "${{ github.ref_name }}"
 
       - uses: actions/setup-node@v4
         with:
