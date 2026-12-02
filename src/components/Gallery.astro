@@ -1,0 +1,34 @@
+---
+import Icon from './Icon.astro';
+import { GALLERY } from '../data/site';
+---
+<div class="gallery-modal" id="galleryModal" role="dialog" aria-modal="true" aria-label="Galeria da clínica">
+  <div class="gallery-modal-inner">
+    <div class="gallery-modal-header">
+      <div>
+        <h3>🏥 Nossa Clínica</h3>
+        <p>Conheça os espaços do Núcleo Affeto — clique em qualquer foto para ampliar</p>
+      </div>
+      <button class="modal-close-btn" onclick="closeGallery()" aria-label="Fechar galeria">✕</button>
+    </div>
+
+    <div class="gallery-grid">
+      {GALLERY.map((img, i) => (
+        <div class="gallery-thumb" onclick={`openLightbox(${i})`}>
+          <img src={img.src} alt={img.alt} loading="lazy" />
+          <div class="gallery-thumb-overlay"><Icon name="zoom" /></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização de foto">
+  <button class="lb-close" onclick="closeLightbox()" aria-label="Fechar">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" onclick="lbNavigate(-1)" aria-label="Anterior">‹</button>
+  <button class="lb-nav lb-next" id="lbNext" onclick="lbNavigate(1)" aria-label="Próxima">›</button>
+  <div class="lightbox-img-wrap">
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Foto da clínica" />
+  </div>
+  <p class="lightbox-counter" id="lbCounter">1 / {GALLERY.length}</p>
+</div>

@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../data/site';
+
+const centered = 'text-align: center; align-items: center;';
+---
+<Layout
+  title="Contato | Núcleo Affeto"
+  description="Fale conosco. Agende sua consulta ou tire suas dúvidas sobre nossos serviços de neuropsicologia e psicoterapia em São José dos Campos."
+>
+  <section class="page-hero hero-sobre">
+    <div class="hero-sobre-overlay"></div>
+    <div class="container hero-sobre-content">
+      <h1>Contato</h1>
+      <p>Fale conosco e agende sua consulta</p>
+    </div>
+  </section>
+
+  <section style="background: var(--bg-soft); padding: 80px 0;">
+    <div class="container">
+      <div class="srv-grid">
+        <div class="srv-card fade-up delay-1" style={centered}>
+          <div class="srv-icon srv-icon-1">📍</div>
+          <h3>Localização</h3>
+          <p>Av. Dr. João Guilhermino,<br />429 5ºandar, sala 51 - Edifício<br />Saint James - Centro - Cep:<br />12210-907 - São José dos<br />Campos - SP</p>
+        </div>
+
+        <div class="srv-card fade-up delay-2" style={centered}>
+          <div class="srv-icon srv-icon-2">🕗</div>
+          <h3>Atendimento</h3>
+          <p>De Segunda a Sexta<br />Das 09h às 19h</p>
+        </div>
+
+        <div class="srv-card fade-up delay-3" style={centered}>
+          <div class="srv-icon srv-icon-3">📞</div>
+          <h3>Contato</h3>
+          <p>{SITE.phone}<br /><br />E-mail:<br />{SITE.email}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fade-up" style="width: 100%; height: 400px;">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3667.43265099351!2d-45.88950802377313!3d-23.19089854432247!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cc4ba7a3d240d9%3A0xcb281f62b8004f14!2sAv.%20Dr.%20Jo%C3%A3o%20Guilhermino%2C%20429%20-%20Centro%2C%20S%C3%A3o%20Jos%C3%A9%20dos%20Campos%20-%20SP%2C%2012210-131!5e0!3m2!1spt-BR!2sbr!4v1714488390000!5m2!1spt-BR!2sbr"
+      width="100%"
+      height="100%"
+      style="border:0;"
+      allowfullscreen
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Mapa — Núcleo Affeto"
+    ></iframe>
+  </section>
+</Layout>

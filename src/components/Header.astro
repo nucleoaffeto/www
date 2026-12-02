@@ -1,0 +1,35 @@
+---
+import { NAV } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header id="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <img
+          src="/img/logos/logo-nucleo-affeto-horizontal-300x101.png"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+          alt="Núcleo Affeto"
+        />
+        <span class="logo-text" style="display:none;">Núcleo <span>Affeto</span></span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          {NAV.map((item) => (
+            <li><a href={item.href} class:list={[{ active: isActive(item.href) }]}>{item.label}</a></li>
+          ))}
+          <li>
+            <a href="/contato" class="btn btn-primary btn-sm">Agendar Consulta</a>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>

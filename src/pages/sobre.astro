@@ -1,0 +1,96 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../data/site';
+
+const team = [
+  {
+    photo: '/img/Equipe/Thais.png',
+    alt: 'Dra. Thais',
+    title: 'Prazer, eu sou a Thais Mendes!',
+    bio: 'Psicóloga com Pós-Graduação em Neuropsicologia e em Psicologia Existencial Humanista Fenomenológica. Possui Certificação Internacional no Autism Diagnostic Interview Revised (ADI-R) pela Universidade de Barcelona e capacitação na Escala Labirinto de Psicologia. Com formação em Psicopatologia da Infância e Adolescência e Terapia Cognitivo Comportamental (TCC). Coautora do livro “Guia para o TDAH: do Diagnóstico à Intervenção” e Proprietária da Affeto Núcleo de Neurodesenvolvimento.',
+  },
+  {
+    photo: '/img/Equipe/Marcelo.png',
+    alt: 'Marcelo',
+    title: 'Prazer, eu sou Marcelo!',
+    bio: 'Olá, sou Marcelo, Psicólogo Clínico, com abordagem em Terapia Cognitivo Comportamental, e estou à disposição para conversar e entender mais sobre as suas emoções. Psicólogo Clínico com especialização em Suicidologia e Atenção Centrada na Pessoa.',
+  },
+  {
+    photo: '/img/Equipe/clara.jpg',
+    alt: 'Clara',
+    title: 'Prazer, eu sou a Clara Bertolino!',
+    bio: 'Psicóloga clínica, atuo com base na Terapia Cognitivo-Comportamental (TCC), com atendimento fundamentado em evidências e escuta clínica qualificada. Atuo principalmente com mães, famílias e crianças, oferecendo suporte emocional diante dos desafios da gestação, do puerpério e dos vínculos iniciais.',
+  },
+  {
+    photo: '/img/Equipe/aline.jpg',
+    alt: 'Aline',
+    title: 'Prazer, eu sou a Aline Araujo!',
+    bio: 'Sou psicóloga clínica. Minha atuação é fundamentada na psicanálise, integrada à neuropsicologia e à compreensão das dinâmicas familiares. Pós-graduanda em Neuropsicologia e Neuropsicanálise. Formação em Psicologia Familiar (orientação e intervenção terapêutica). Em formação em: Obesidade e Emagrecimento, Psicopatologia e Psicanálise.',
+  },
+  {
+    photo: '/img/Equipe/amanda.jpg',
+    alt: 'Amanda',
+    title: 'Prazer, eu sou a Amanda Castelhone!',
+    bio: 'Psicóloga Clínica, especialista em Terapia Cognitivo-Comportamental (TCC) e pós-graduanda em Neuropsicologia. Minha atuação é dedicada ao atendimento clínico direcionado ao cuidado de mulheres e crianças. Desenvolvo um trabalho focado na reestruturação cognitiva, regulação emocional, desenvolvimento infantil e fortalecimento da autoestima feminina.',
+  },
+];
+---
+<Layout
+  title="Sobre a Clínica | Núcleo Affeto"
+  description="Conheça a história e a equipe multidisciplinar da Núcleo Affeto. Mais de 10 anos de experiência em Neurodesenvolvimento e saúde mental."
+>
+  <section class="page-hero hero-sobre">
+    <div class="hero-sobre-overlay"></div>
+    <div class="container hero-sobre-content">
+      <h1>Sobre a Clínica</h1>
+      <p>Conheça nossa essência e dedicação</p>
+    </div>
+  </section>
+
+  <section class="about-page">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-wrap fade-up">
+          <img src="/img/imagenda da clinica/thumb-sobre.jpeg" alt="Espaço da Núcleo Affeto" />
+        </div>
+        <div class="fade-up delay-2 about-text">
+          <h2 class="section-title">Núcleo <span class="accent-word">Affeto</span></h2>
+          <p>
+            Na Affeto, acreditamos que cada atendimento é uma oportunidade de conhecer cada paciente em sua singularidade. Antes de qualquer avaliação, existe uma história que merece ser ouvida com atenção, respeito e uma escuta verdadeiramente acolhedora. Por trás de cada dúvida, desafio ou hipótese diagnóstica, existe uma trajetória de vida, uma família e experiências que ajudam a compreender quem aquela pessoa é.
+          </p>
+          <p>
+            Por isso, valorizamos um ambiente acolhedor, onde crianças, adolescentes, adultos e suas famílias possam se sentir seguros, respeitados e compreendidos desde o primeiro contato. Acreditamos que um ambiente de confiança favorece não apenas o vínculo, mas também um processo avaliativo mais cuidadoso, ético e fiel às necessidades de cada indivíduo.
+          </p>
+          <p>
+            Mais do que reunir informações ou identificar características cognitivas e comportamentais, buscamos compreender cada pessoa em seu contexto de vida. Integramos história, desenvolvimento, potencialidades e desafios para construir uma compreensão ampla, capaz de oferecer direcionamentos que auxiliem pacientes, familiares e profissionais na tomada de decisões com mais clareza e segurança. Nossa atuação une rigor científico, experiência clínica e sensibilidade humana, porque acreditamos que cada avaliação deve refletir muito mais do que resultados de testes: precisa traduzir a singularidade de quem confiou à Affeto a sua história.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="team-section" id="equipe">
+    <div class="container">
+      <h2 class="section-title text-center">Profissionais</h2>
+      <div class="team-grid fade-up">
+        {team.map((m) => (
+          <div class="team-card-premium">
+            <div class="team-photo">
+              <img src={m.photo} alt={m.alt} />
+            </div>
+            <h3>{m.title}</h3>
+            <p>{m.bio}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container text-center">
+      <h2>Pronto para iniciar sua jornada de autoconhecimento?</h2>
+      <p>Agende sua avaliação com nossa equipe especializada.</p>
+      <a href={SITE.whatsapp} target="_blank" class="btn btn-primary">Agendar Consulta</a>
+    </div>
+  </section>
+</Layout>

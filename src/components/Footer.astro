@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+import { SITE, SERVICES } from '../data/site';
+---
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text">Núcleo <span>Affeto</span></div>
+        <p>Um núcleo de Neurodesenvolvimento dedicado ao bem-estar, desenvolvimento e saúde mental de crianças, adolescentes e adultos.</p>
+        <div class="footer-socials">
+          <a href={SITE.socials.facebook} class="fs-icon" aria-label="Facebook" target="_blank"><Icon name="facebook" /></a>
+          <a href={SITE.socials.instagram} class="fs-icon" aria-label="Instagram" target="_blank"><Icon name="instagram" /></a>
+          <a href={SITE.socials.linkedin} class="fs-icon" aria-label="LinkedIn" target="_blank"><Icon name="linkedin" /></a>
+          <a href={SITE.whatsapp} class="fs-icon" aria-label="WhatsApp" target="_blank"><Icon name="whatsapp" size={15} /></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Mapa do Site</h4>
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/sobre">A Clínica</a></li>
+          <li><a href="/sobre#equipe">Nossa Equipe</a></li>
+          <li><a href="/servicos">Especialidades</a></li>
+          <li><a href="/contato">Contato</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Especialidades</h4>
+        <ul>
+          {SERVICES.map((s) => <li><a href={`/especialidade/${s.slug}`}>{s.short}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul class="footer-contact">
+          <li>
+            <Icon name="phone" />
+            {SITE.phone}
+          </li>
+          <li>
+            <Icon name="mail" />
+            <span>{SITE.email}</span>
+          </li>
+          <li>
+            <Icon name="pin" />
+            <span>{SITE.address.line1}<br />{SITE.address.line2}<br />{SITE.address.city}<br />Cep: {SITE.address.cep}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2024 Núcleo Affeto. Todos os direitos reservados.</span>
+      <span>Desenvolvido por <a href="#">DekMídia</a></span>
+    </div>
+  </div>
+</footer>
