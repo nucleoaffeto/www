@@ -1,5 +1,27 @@
 # Changelog
 
+## v1.1.0 — 2026-12-02
+
+Site em três idiomas (português, inglês e espanhol) e páginas de especialidade mais limpas.
+
+### Idiomas (i18n)
+- Site em três idiomas com o i18n do Astro: português (padrão, sem prefixo), inglês dos EUA (`/en/`) e espanhol da
+  Espanha (`/es/`), com endereços traduzidos (ex.: `/sobre/` ⇄ `/en/about/` ⇄ `/es/sobre-nosotros/`).
+- Bandeiras do Brasil, EUA e Espanha no cabeçalho (SVG), levando para a mesma página no outro idioma.
+- Textos centralizados em `src/i18n/` (pt, en, es); o build falha se faltar alguma tradução.
+- Uma rota única (`src/pages/[...path].astro`) e componentes de página em `src/views/`: nenhuma página duplicada.
+- SEO por idioma: `lang`, `hreflang` + `x-default`, Open Graph (`og:locale`), dados estruturados e imagem de
+  compartilhamento traduzidos; sitemap com as versões de cada página.
+- Telefone em formato internacional e mapa do Google no idioma da página nas versões em inglês e espanhol.
+- Português continua com os mesmos endereços e textos (comparado página a página antes e depois).
+
+### Páginas de especialidade
+- Removida a caixa "Pronto para começar?" da lateral; "Outras especialidades" passa a ficar no topo da lateral.
+- Removido o botão "Agendar consulta" do topo da página; o botão da faixa final passa a ser "Agendar consulta"
+  (era "WhatsApp"), como nas demais páginas.
+- Ícones de linha na cor do site no lugar dos emojis: ícone do topo, etapas de cada especialidade e lista
+  "Outras especialidades" (11 ícones novos em `src/components/Icon.astro`).
+
 ## v1.0.0 — 2026-12-02
 
 Primeira versão do site do Núcleo Affeto em Astro, substituindo o site estático/PHP anterior.
