@@ -1,0 +1,39 @@
+---
+// Servida pelo GitHub Pages para qualquer endereço que não existe (dist/404.html).
+import Layout from '../layouts/Layout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, SERVICES } from '../data/site';
+---
+<Layout
+  title="Página não encontrada | Núcleo Affeto"
+  description="A página que você procura não existe ou mudou de endereço."
+  noindex
+>
+  <section class="page-hero hero-sobre">
+    <div class="hero-sobre-overlay"></div>
+    <div class="container hero-sobre-content">
+      <h1>Página não encontrada</h1>
+      <p>O endereço que você acessou não existe ou mudou de lugar.</p>
+      <div class="cta-btns-center">
+        <a href="/" class="btn btn-primary">Ir para o início</a>
+        <a href={SITE.whatsapp} target="_blank" class="btn btn-wa">
+          <Icon name="whatsapp" size={16} />
+          Falar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="services-list">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Talvez você procure</span>
+        <h2 class="section-title">Nossas <span class="accent-word">Especialidades</span></h2>
+      </div>
+      <div class="srv-grid">
+        {SERVICES.map((s, i) => <ServiceCard service={s} delay={i % 6} />)}
+      </div>
+    </div>
+  </section>
+</Layout>

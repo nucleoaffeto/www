@@ -15,9 +15,11 @@ interface Props {
   styles?: string[];
   /** Dados estruturados (JSON-LD) da página — ver src/data/schema.ts */
   jsonLd?: object[];
+  /** Página que não deve aparecer em buscadores (ex.: 404) */
+  noindex?: boolean;
 }
 
-const { title, description, contact = true, styles = [], jsonLd = [] } = Astro.props;
+const { title, description, contact = true, styles = [], jsonLd = [], noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const ogImage = new URL(SITE.ogImage, SITE.url).href;
 ---
@@ -33,7 +35,7 @@ const ogImage = new URL(SITE.ogImage, SITE.url).href;
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <!-- Open Graph / Redes Sociais -->
