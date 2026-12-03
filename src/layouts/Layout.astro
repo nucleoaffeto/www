@@ -1,5 +1,4 @@
 ---
-import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactSection from '../components/ContactSection.astro';
@@ -12,27 +11,23 @@ interface Props {
   description: string;
   /** Exibe a seção "Vamos conversar?" antes do rodapé (padrão: true) */
   contact?: boolean;
+  /** CSS extras da página, servidos de /public (ex.: ['/css/especialidade.css']) */
+  styles?: string[];
 }
 
-const { title, description, contact = true } = Astro.props;
+const { title, description, contact = true, styles = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const ogImage = new URL(SITE.ogImage, SITE.url).href;
 ---
 <!doctype html>
 <html lang="pt-BR">
   <head>
-    <!-- Google Tag Manager -->
-    <script is:inline define:vars={{ gtmId: SITE.gtmId }}>
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer',gtmId);
-    </script>
-    <!-- End Google Tag Manager -->
+    <script is:inline src="/js/gtm.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
+    <!-- Verificação do site no Bing Webmaster Tools -->
+    <meta name="msvalidate.01" content="E1B4F5BD1B6EDD693545DF3C1FB35D33" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -52,15 +47,20 @@ const ogImage = new URL(SITE.ogImage, SITE.url).href;
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={ogImage} />
 
-    <link rel="icon" type="image/png" href="/img/logos/cropped-logo-nucleo-affeto-horizontal-32x32.png" />
+    <!-- Favicons (gerados a partir de public/img/logos/simbolo-affeto.svg) -->
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#5D747F" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/css/style.css" />
+    {styles.map((href) => <link rel="stylesheet" href={href} />)}
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${SITE.gtmId}`}
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${SITE.gtmId}`} height="0" width="0" class="gtm-noscript"></iframe></noscript>
 
     <Header />
 
@@ -71,7 +71,7 @@ const ogImage = new URL(SITE.ogImage, SITE.url).href;
     <Footer />
     <Gallery />
 
-    <script is:inline src="/js/script.js?v=2"></script>
+    <script is:inline src="/js/script.js?v=3"></script>
 
     <a href={SITE.whatsapp} class="float-wa joinchat__button__open" target="_blank" aria-label="Fale conosco no WhatsApp">
       <Icon name="whatsapp-full" size={35} />

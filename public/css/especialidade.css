@@ -64,3 +64,17 @@
 /* Animações fade */
 .fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
 .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+.svc-breadcrumb .svc-breadcrumb-current { color: rgba(255,255,255,.85); }
+.svc-cta-box .btn-wa { background: #25D366; color: #fff; }
+
+/* Imagem de fundo do hero de cada especialidade */
+.svc-bg-avaliacao-neuropsicologica { background-image: url('/img/fundos/bg_neuro.jpg'); }
+.svc-bg-tdah-autismo               { background-image: url('/img/fundos/bg_tdah.jpg'); }
+.svc-bg-psicoterapia               { background-image: url('/img/fundos/bg_psico.jpg'); }
+.svc-bg-avaliacao-psicologica      { background-image: url('/img/fundos/bg_avpsico.jpg'); }
+.svc-bg-adi-r                      { background-image: url('/img/fundos/bg_adir.jpg'); }
+.svc-bg-escala-labirinto           { background-image: url('/img/fundos/bg_labirinto.jpg'); }
+.svc-bg-avaliacao-concursos        { background-image: url('/img/fundos/bg_concursos.jpg'); }
+.svc-bg-reabilitacao-cognitiva     { background-image: url('/img/fundos/bg_reab.jpg'); }
+.svc-bg-avaliacao-cirurgias        { background-image: url('/img/fundos/bg_cirurgia.jpg'); }

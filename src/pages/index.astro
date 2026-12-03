@@ -7,9 +7,9 @@ import { SITE, SERVICES } from '../data/site';
 const homeServices = SERVICES.filter((s) => s.home);
 
 const photos = [
-  { cls: 'aph-tall', src: '/img/imagenda da clinica/foto-da-clinica.jpg', alt: 'Sala de atendimento da Núcleo Affeto', style: 'width:100%;height:100%;object-fit:cover;object-position:center;' },
-  { cls: 'aph-short', src: '/img/imagenda da clinica/foto-da-clinica-1.jpg', alt: 'Sala de espera da Núcleo Affeto', style: 'width:100%;height:100%;object-fit:cover;' },
-  { cls: 'aph-short', src: '/img/imagenda da clinica/foto-da-clinica-2.jpg', alt: 'Sala de atendimento da Núcleo Affeto', style: 'width:100%;height:100%;object-fit:cover;object-position:top;' },
+  { cls: 'aph-tall', src: '/img/clinica/foto-da-clinica.jpg', alt: 'Sala de atendimento da Núcleo Affeto' },
+  { cls: 'aph-short', src: '/img/clinica/foto-da-clinica-1.jpg', alt: 'Sala de espera da Núcleo Affeto' },
+  { cls: 'aph-short', src: '/img/clinica/foto-da-clinica-2.jpg', alt: 'Sala de atendimento da Núcleo Affeto', imgCls: 'aph-img-top' },
 ];
 
 const pillars = [
@@ -75,8 +75,8 @@ const convenios = [
       <div class="about-home-grid">
         <div class="about-photos fade-up">
           {photos.map((p) => (
-            <div class:list={['aph', p.cls]} onclick="openGallery()">
-              <img src={p.src} alt={p.alt} style={p.style} />
+            <div class:list={['aph', p.cls]} data-gallery-open>
+              <img src={p.src} alt={p.alt} class={p.imgCls} />
               <div class="aph-overlay">
                 <span class="aph-overlay-text">
                   <Icon name="expand" />
@@ -123,7 +123,7 @@ const convenios = [
         {homeServices.map((s, i) => <ServiceCard service={s} delay={i} />)}
       </div>
 
-      <div style="text-align:center;margin-top:44px;" class="fade-up">
+      <div class="section-cta fade-up">
         <a href="/servicos" class="btn btn-outline">Ver todas as especialidades</a>
       </div>
     </div>
@@ -132,13 +132,13 @@ const convenios = [
   <!-- ═══════════════ BANNER ═══════════════ -->
   <section class="banner-grad">
     <div class="container">
-      <span class="eyebrow" style="color:var(--navy); border-color:rgba(28,43,53,0.3); display:block; margin-bottom:.5rem;">Acessibilidade</span>
+      <span class="eyebrow eyebrow-navy">Acessibilidade</span>
       <h2>Atendemos Planos e Parcerias</h2>
       <p>Realizamos atendimentos particulares e oferecemos suporte completo para <strong>solicitação de reembolso</strong> junto aos principais convênios médicos. Pacientes de planos sem reembolso também são bem-vindos para avaliações particulares.</p>
       <div class="convenios-grid">
         {convenios.map((c) => (
           <div class="conv-logo">
-            <img src={c.src} alt={c.name} onerror={`this.style.display='none'; this.parentNode.innerText='${c.name}';`} />
+            <img src={c.src} alt={c.name} />
           </div>
         ))}
       </div>

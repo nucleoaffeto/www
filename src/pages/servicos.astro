@@ -11,13 +11,13 @@ import { SITE, SERVICES } from '../data/site';
   <section class="hero-sobre">
     <div class="hero-sobre-overlay"></div>
     <div class="container hero-sobre-content fade-up">
-      <span class="eyebrow" style="color: rgba(255,255,255,0.8); border-color: rgba(255,255,255,0.4);">O que oferecemos</span>
+      <span class="eyebrow eyebrow-light">O que oferecemos</span>
       <h1>Nossas Especialidades</h1>
       <p>Tudo o que sua família precisa em um único lugar, com profissionais especializados e protocolos baseados em evidências científicas.</p>
     </div>
   </section>
 
-  <section style="padding:80px 0 96px;background:var(--bg-soft);">
+  <section class="services-list">
     <div class="container">
       <div class="srv-grid">
         {SERVICES.map((s, i) => <ServiceCard service={s} delay={i % 6} />)}
@@ -27,10 +27,10 @@ import { SITE, SERVICES } from '../data/site';
 
   <section class="banner-grad">
     <div class="container">
-      <span class="eyebrow" style="color:var(--navy); border-color:rgba(28,43,53,0.3); display:block; margin-bottom:.5rem;">Dê o primeiro passo</span>
+      <span class="eyebrow eyebrow-navy">Dê o primeiro passo</span>
       <h2>Pronto para começar sua jornada?</h2>
       <p>Entre em contato e nossa equipe irá orientá-lo sobre a melhor especialidade para o seu caso.</p>
-      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;">
+      <div class="cta-btns-center">
         <a href={SITE.whatsapp} target="_blank" class="btn btn-primary">
           <Icon name="whatsapp" size={16} />
           Falar no WhatsApp

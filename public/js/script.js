@@ -1,22 +1,45 @@
 /* ================================================
    NÚCLEO AFFETO — script.js
-   Interatividade: Header, Mobile Nav, Animações,
+   Interatividade: Header, Mobile Nav, Animações, fallback de imagens,
    Galeria Modal + Lightbox
    ================================================ */
 
+// ─── Imagens com fallback ─────────────────────────
+// Logo do topo: se a imagem não carregar, mostra o texto "Núcleo Affeto".
+// Logos de convênios: se a imagem não carregar, mostra o nome (alt).
+function onImageError(img, fallback) {
+  if (img.complete && img.naturalWidth === 0) fallback(img);
+  else img.addEventListener('error', () => fallback(img), { once: true });
+}
+document.querySelectorAll('.logo img').forEach((img) =>
+  onImageError(img, (el) => el.closest('.logo').classList.add('logo-fallback'))
+);
+document.querySelectorAll('.conv-logo img').forEach((img) =>
+  onImageError(img, (el) => { el.parentNode.textContent = el.alt; })
+);
+
+// ─── Hero das especialidades: efeito de entrada do fundo ─
+const svcHeroBg = document.getElementById('svcHeroBg');
+if (svcHeroBg) setTimeout(() => svcHeroBg.classList.add('loaded'), 50);
+
 // ─── Galeria Modal ────────────────────────────────
-const GALLERY_IMGS = [
-  { src: '/img/imagenda da clinica/114b092f-488e-4656-8063-e9cd52a8d542.jpeg', alt: 'Profissional com estante' },
-  { src: '/img/imagenda da clinica/450b43d4-c307-4c52-a801-f410c68db3e4.jpeg', alt: 'Sala de espera — poltronas azuis' },
-  { src: '/img/imagenda da clinica/4a2dce2c-e0a2-4006-9d58-fe4a0fb883c9.jpeg', alt: 'Sala de atendimento — sofá bege' },
-  { src: '/img/imagenda da clinica/75e0ba05-e60f-459c-bac5-d4d527f4c684.jpeg', alt: 'Mesa de trabalho e estante' },
-  { src: '/img/imagenda da clinica/5345ca78-e64d-405c-9162-9722e561c3fc.jpeg', alt: 'Mesa branca com cadeira' },
-  { src: '/img/imagenda da clinica/8bef677d-1f1e-4313-9093-4a31f17efd6c.jpeg', alt: 'Poltrona com tapete chevron' },
-  { src: '/img/imagenda da clinica/b520aff5-e9eb-4b27-af7b-96050cb5990c.jpeg', alt: 'Poltrona — Aqui tem Amor' },
-  { src: '/img/imagenda da clinica/thumb-sobre.jpeg', alt: 'Detalhe decorativo da estante' },
-];
+// A lista de fotos vem das miniaturas da própria galeria (src/data/site.ts → GALLERY).
+const GALLERY_IMGS = Array.from(document.querySelectorAll('.gallery-thumb img'))
+  .map((img) => ({ src: img.getAttribute('src'), alt: img.alt }));
 
 let currentLbIndex = 0;
+
+// Cliques: [data-gallery-open], [data-gallery-close], [data-lightbox-index],
+// [data-lightbox-close] e [data-lightbox-nav="-1|1"]
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-gallery-open], [data-gallery-close], [data-lightbox-index], [data-lightbox-close], [data-lightbox-nav]');
+  if (!el) return;
+  if (el.hasAttribute('data-gallery-open'))   openGallery();
+  if (el.hasAttribute('data-gallery-close'))  closeGallery();
+  if (el.hasAttribute('data-lightbox-index')) openLightbox(Number(el.dataset.lightboxIndex));
+  if (el.hasAttribute('data-lightbox-close')) closeLightbox();
+  if (el.hasAttribute('data-lightbox-nav'))   lbNavigate(Number(el.dataset.lightboxNav));
+});
 
 function openGallery() {
   const modal = document.getElementById('galleryModal');

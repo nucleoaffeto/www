@@ -5,10 +5,10 @@ import { SITE } from '../data/site';
 <section class="contact" id="contato">
   <div class="container">
     <div class="contact-grid">
-      <div class="fade-up">
+      <div class="contact-info fade-up">
         <span class="eyebrow">Fale Conosco</span>
         <h2 class="section-title">Vamos <span class="accent-word">conversar?</span></h2>
-        <p class="section-sub" style="margin-bottom:2rem;">Estamos prontos para ouvir você e entender suas necessidades. Fale com a nossa equipe pelo WhatsApp.</p>
+        <p class="section-sub">Estamos prontos para ouvir você e entender suas necessidades. Fale com a nossa equipe pelo WhatsApp.</p>
 
         <a href={SITE.whatsapp} target="_blank" class="btn btn-wa">
           <Icon name="whatsapp" size={15} />
@@ -18,17 +18,17 @@ import { SITE } from '../data/site';
 
       <div class="fade-up delay-2">
         <div class="cway">
-          <div class="cway-icon"><Icon name="phone" /></div>
-          <div>
-            <div class="cway-label">Telefone / WhatsApp</div>
-            <div class="cway-val">{SITE.phone}</div>
-          </div>
-        </div>
-        <div class="cway">
           <div class="cway-icon"><Icon name="mail" /></div>
           <div>
             <div class="cway-label">E-mail</div>
             <div class="cway-val">{SITE.email}</div>
+          </div>
+        </div>
+        <div class="cway">
+          <div class="cway-icon"><Icon name="phone" /></div>
+          <div>
+            <div class="cway-label">Telefone / WhatsApp</div>
+            <div class="cway-val">{SITE.phone}</div>
           </div>
         </div>
         <div class="cway">

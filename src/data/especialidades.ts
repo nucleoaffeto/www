@@ -1,7 +1,6 @@
 // Conteúdo das páginas /especialidade/[slug] (copiado de nucleoaffeto.com.br/js/especialidades.js)
 export interface Especialidade {
   icon: string;
-  bgImage: string;
   title: string;
   subtitle: string;
   intro: string;
@@ -14,7 +13,6 @@ export interface Especialidade {
 export const ESPECIALIDADES: Record<string, Especialidade> = {
   "avaliacao-neuropsicologica": {
     "icon": "🧠",
-    "bgImage": "/img/bgs/bg_neuro.jpg",
     "title": "Avaliação Neuropsicológica Clínica",
     "subtitle": "Mapeamento cognitivo completo e testes neurológicos padrão-ouro para um diagnóstico preciso e intervenção eficaz.",
     "intro": "A Avaliação Neuropsicológica é um processo investigativo avançado que analisa a fundo o funcionamento do cérebro, do comportamento e da cognição. Através de testes validados cientificamente pelo SATEPSI, nossa clínica especializada mapeia detalhadamente funções essenciais como memória, foco, atenção, linguagem e raciocínio lógico.",
@@ -46,7 +44,6 @@ export const ESPECIALIDADES: Record<string, Especialidade> = {
   },
   "tdah-autismo": {
     "icon": "🧩",
-    "bgImage": "/img/bgs/bg_tdah.jpg",
     "title": "Diagnóstico de Autismo (TEA) e TDAH",
     "subtitle": "Investigação clínica especializada em transtornos do neurodesenvolvimento infantil e adulto.",
     "intro": "O diagnóstico precoce e preciso de transtornos como o Transtorno do Espectro Autista (TEA), TDAH (Transtorno de Déficit de Atenção e Hiperatividade) e TOD transforma vidas. Utilizamos protocolos baseados nas mais recentes evidências científicas para oferecer respostas claras, permitindo uma intervenção terapêutica assertiva e ganho real em qualidade de vida.",
@@ -78,7 +75,6 @@ export const ESPECIALIDADES: Record<string, Especialidade> = {
   },
   "psicoterapia": {
     "icon": "💬",
-    "bgImage": "/img/bgs/bg_psico.jpg",
     "title": "Psicoterapia (TCC) e Terapia de Casal",
     "subtitle": "Abordagem clínica focada em resultados: tratamento para ansiedade, depressão e conflitos emocionais.",
     "intro": "Nossos atendimentos de Psicoterapia baseiam-se predominantemente na Terapia Cognitivo-Comportamental (TCC), a abordagem psicológica com maior evidência de eficácia clínica da atualidade. Proporcionamos um espaço seguro e acolhedor, focado em ajudar o paciente a identificar e reestruturar padrões de pensamentos disfuncionais, tratando as raízes do sofrimento psíquico.",
@@ -110,7 +106,6 @@ export const ESPECIALIDADES: Record<string, Especialidade> = {
   },
   "avaliacao-psicologica": {
     "icon": "📋",
-    "bgImage": "/img/bgs/bg_avpsico.jpg",
     "title": "Avaliação Psicológica e Vocacional",
     "subtitle": "Laudos psicológicos detalhados para autoconhecimento, transição de carreira e seleção de perfil.",
     "intro": "A Avaliação Psicológica é um processo científico rigoroso para investigar características de personalidade, aptidões cognitivas e inclinações profissionais. Através de testes padronizados, elaboramos um perfil psicológico fidedigno, sendo uma ferramenta inestimável tanto para o desenvolvimento pessoal quanto para tomadas de decisão cruciais no ambiente corporativo.",
@@ -137,7 +132,6 @@ export const ESPECIALIDADES: Record<string, Especialidade> = {
   },
   "adi-r": {
     "icon": "⭐",
-    "bgImage": "/img/bgs/bg_adir.jpg",
     "title": "Escala ADI-R (Diagnóstico TEA)",
     "subtitle": "A entrevista padrão-ouro mundial para diagnóstico conclusivo do Transtorno do Espectro Autista.",
     "intro": "A escala ADI-R (Autism Diagnostic Interview-Revised) é reconhecida internacionalmente como a ferramenta \"padrão-ouro\" para o diagnóstico clínico do Transtorno do Espectro Autista (TEA). Conduzida exclusivamente por profissionais certificados, esta extensa e detalhada entrevista semiestruturada com os cuidadores permite identificar com altíssima precisão a presença ou ausência de traços autísticos.",
@@ -168,7 +162,6 @@ export const ESPECIALIDADES: Record<string, Especialidade> = {
   },
   "escala-labirinto": {
     "icon": "🧩",
-    "bgImage": "/img/bgs/bg_labirinto.jpg",
     "title": "Escala Labirinto para Autismo",
     "subtitle": "Avaliação clínica direta focada no diagnóstico e rastreio do autismo em crianças brasileiras.",
     "intro": "A Escala Labirinto é um instrumento pioneiro e validado especificamente para a população brasileira, focado no rastreio e diagnóstico clínico do Transtorno do Espectro Autista (TEA) em crianças. Aplicada por profissionais com certificação técnica, a ferramenta baseia-se na observação estruturada do comportamento da criança durante atividades direcionadas.",
@@ -194,7 +187,6 @@ export const ESPECIALIDADES: Record<string, Especialidade> = {
   },
   "avaliacao-concursos": {
     "icon": "📝",
-    "bgImage": "/img/bgs/bg_concursos.jpg",
     "title": "Exame Psicológico para Concursos",
     "subtitle": "Laudo psicotécnico especializado para aprovação em polícias, guardas e carreiras de segurança.",
     "intro": "Muitos concursos públicos, especialmente nas carreiras policiais e de segurança (Polícia Federal, Civil, Militar, Guardas Municipais e Vigilantes), exigem aprovação rigorosa no Exame Psicotécnico. Nossa clínica realiza a avaliação psicológica oficial com testes homologados, atestando a aptidão mental e emocional do candidato para as atribuições do cargo e o manuseio de armas de fogo.",
@@ -225,7 +217,6 @@ export const ESPECIALIDADES: Record<string, Especialidade> = {
   },
   "reabilitacao-cognitiva": {
     "icon": "🔄",
-    "bgImage": "/img/bgs/bg_reab.jpg",
     "title": "Reabilitação Cognitiva",
     "subtitle": "Treinamento neurológico focado em restaurar a memória, foco e independência funcional.",
     "intro": "A Reabilitação Cognitiva é um programa de treinamento terapêutico focado em estimular a neuroplasticidade do cérebro. É desenhada para recuperar ou compensar perdas de memória, dificuldades de foco, planejamento e linguagem resultantes de envelhecimento, AVCs, lesões neurológicas ou distúrbios severos do neurodesenvolvimento como o TDAH.",
@@ -256,7 +247,6 @@ export const ESPECIALIDADES: Record<string, Especialidade> = {
   },
   "avaliacao-cirurgias": {
     "icon": "⚕️",
-    "bgImage": "/img/bgs/bg_cirurgia.jpg",
     "title": "Laudo Psicológico para Cirurgias",
     "subtitle": "Avaliação clínica exigida para Cirurgia Bariátrica, Vasectomia, Laqueadura e plásticas complexas.",
     "intro": "Resoluções do Conselho Federal de Medicina (CFM) exigem que procedimentos cirúrgicos transformadores sejam precedidos por um rigoroso Laudo Psicológico. O objetivo é atestar a saúde mental, o nível de compreensão dos riscos e a estabilidade emocional do paciente para enfrentar o pré e o pós-operatório (período crítico para o sucesso do procedimento).",

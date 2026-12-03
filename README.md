@@ -17,27 +17,40 @@ npm run preview   # serve o ./dist localmente
 ## Estrutura
 
 ```text
-public/                  arquivos servidos como estão (imagens, js/script.js)
+public/                  arquivos servidos como estão — todo CSS e JS do site fica aqui
+├── css/
+│   ├── style.css        estilos de todas as páginas
+│   └── especialidade.css estilos extras das páginas /especialidade/* (inclui o fundo de cada uma)
+├── js/
+│   ├── script.js        menu, animações, galeria, fallback de imagens
+│   └── gtm.js           Google Tag Manager
+├── img/                 clinica, convenios, equipe, fundos, logos
+│                        (logos/simbolo-affeto.svg = símbolo do logo em vetor)
+└── favicon.ico, favicon.svg, apple-touch-icon.png, icon-192.png, icon-512.png, site.webmanifest
+                         ícones do site, gerados a partir do símbolo (no 16px só o coração, para ficar legível)
 src/
 ├── data/
 │   ├── site.ts          telefone, WhatsApp, e-mail, endereço, redes sociais, lista de especialidades, galeria
 │   └── especialidades.ts conteúdo das páginas /especialidade/[slug]
 ├── components/          Header, Footer, ContactSection, Gallery, ServiceCard, Icon
-├── layouts/Layout.astro <head> (SEO, Open Graph, Google Tag Manager) + estrutura comum
-├── pages/
-│   ├── index.astro      /
-│   ├── sobre.astro      /sobre
-│   ├── servicos.astro   /servicos
-│   ├── contato.astro    /contato
-│   └── especialidade/[slug].astro   /especialidade/<slug> (9 páginas geradas)
-└── styles/              global.css e especialidade.css
+├── layouts/Layout.astro <head> (SEO, Open Graph, CSS/JS de /public) + estrutura comum
+└── pages/
+    ├── index.astro      /
+    ├── sobre.astro      /sobre
+    ├── servicos.astro   /servicos
+    ├── contato.astro    /contato
+    └── especialidade/[slug].astro   /especialidade/<slug> (9 páginas geradas)
 ```
+
+Regra: as páginas e componentes não têm `<script>`, `<style>`, `style="..."` nem `onclick`/`onerror`.
+Estilos vão em `public/css` (como classes) e comportamento em `public/js` (via atributos `data-*`).
+Uma página que precisa de CSS extra passa `styles={['/css/arquivo.css']}` para o `Layout`.
 
 ### Tarefas comuns
 
 - **Mudar telefone, e-mail ou endereço:** `src/data/site.ts`
 - **Editar o texto de uma especialidade:** `src/data/especialidades.ts`
-- **Adicionar uma especialidade:** inclua-a em `SERVICES` (`site.ts`) e em `ESPECIALIDADES` (`especialidades.ts`) com o mesmo `slug`
+- **Adicionar uma especialidade:** inclua-a em `SERVICES` (`site.ts`) e em `ESPECIALIDADES` (`especialidades.ts`) com o mesmo `slug`, e a imagem de fundo `.svc-bg-<slug>` em `public/css/especialidade.css`
 - **Equipe (página Sobre):** `src/pages/sobre.astro`
 
 ## Publicação

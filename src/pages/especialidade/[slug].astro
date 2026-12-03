@@ -4,7 +4,6 @@ import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import { SITE } from '../../data/site';
 import { ESPECIALIDADES } from '../../data/especialidades';
-import '../../styles/especialidade.css';
 
 export const getStaticPaths = (() =>
   Object.keys(ESPECIALIDADES).map((slug) => ({ params: { slug } }))) satisfies GetStaticPaths;
@@ -12,10 +11,10 @@ export const getStaticPaths = (() =>
 const { slug } = Astro.params;
 const data = ESPECIALIDADES[slug];
 ---
-<Layout title={`${data.title} — Núcleo Affeto`} description={data.subtitle}>
+<Layout title={`${data.title} — Núcleo Affeto`} description={data.subtitle} styles={['/css/especialidade.css']}>
   <!-- ═══════════════ HERO ═══════════════ -->
   <section class="svc-hero" id="svcHero">
-    <div class="svc-hero-bg" id="svcHeroBg" style={`background-image: url('${data.bgImage}');`}></div>
+    <div class={`svc-hero-bg svc-bg-${slug}`} id="svcHeroBg"></div>
     <div class="svc-hero-overlay"></div>
     <div class="svc-hero-content">
       <div class="container">
@@ -24,9 +23,9 @@ const data = ESPECIALIDADES[slug];
           <span>›</span>
           <a href="/servicos">Especialidades</a>
           <span>›</span>
-          <span style="color:rgba(255,255,255,.85);">{data.title}</span>
+          <span class="svc-breadcrumb-current">{data.title}</span>
         </div>
-        <div class="svc-hero-icon" style="background:rgba(255,255,255,.18);">{data.icon}</div>
+        <div class="svc-hero-icon">{data.icon}</div>
         <h1 id="svcTitle">{data.title}</h1>
         <p class="svc-hero-sub">{data.subtitle}</p>
         <a href="#agendamento" class="btn btn-primary">
@@ -65,7 +64,7 @@ const data = ESPECIALIDADES[slug];
             <div class="svc-cta-icon">📅</div>
             <h3>Pronto para começar?</h3>
             <p>Entre em contato e nossa equipe irá orientá-lo sobre os próximos passos.</p>
-            <a href={SITE.whatsapp} target="_blank" class="btn btn-wa" style="background:#25D366;color:#fff;">
+            <a href={SITE.whatsapp} target="_blank" class="btn btn-wa">
               <Icon name="whatsapp" size={15} />
               Falar no WhatsApp
             </a>
@@ -105,8 +104,4 @@ const data = ESPECIALIDADES[slug];
     </div>
   </section>
 
-  <!-- Efeito de entrada do fundo do hero (blur → nítido) -->
-  <script is:inline>
-    setTimeout(() => document.getElementById('svcHeroBg')?.classList.add('loaded'), 50);
-  </script>
 </Layout>
