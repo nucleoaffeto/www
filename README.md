@@ -45,6 +45,8 @@ src/
 Regra: as páginas e componentes não têm `<script>`, `<style>`, `style="..."` nem `onclick`/`onerror`.
 Estilos vão em `public/css` (como classes) e comportamento em `public/js` (via atributos `data-*`).
 Uma página que precisa de CSS extra passa `styles={['/css/arquivo.css']}` para o `Layout`.
+Única exceção: dados estruturados (`<script type="application/ld+json">`), que são JSON e não código —
+ficam em `src/data/schema.ts` e são passados ao `Layout` via `jsonLd={[...]}`.
 
 ### Tarefas comuns
 

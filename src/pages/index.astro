@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import Icon from '../components/Icon.astro';
 import { SITE, SERVICES } from '../data/site';
+import { clinicSchema } from '../data/schema';
 
 const homeServices = SERVICES.filter((s) => s.home);
 
@@ -29,6 +30,7 @@ const convenios = [
 <Layout
   title="Núcleo Affeto | Avaliação Neuropsicológica e Psicoterapia"
   description="Núcleo Affeto — Centro de Neurodesenvolvimento em São José dos Campos. Especialistas em Avaliação Neuropsicológica, TDAH, Autismo (TEA) e Psicoterapia."
+  jsonLd={[clinicSchema()]}
 >
   <!-- ═══════════════ HERO (Split) ═══════════════ -->
   <section class="hero">

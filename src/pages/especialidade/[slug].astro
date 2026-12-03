@@ -4,14 +4,20 @@ import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import { SITE } from '../../data/site';
 import { ESPECIALIDADES } from '../../data/especialidades';
+import { breadcrumbSchema } from '../../data/schema';
 
 export const getStaticPaths = (() =>
   Object.keys(ESPECIALIDADES).map((slug) => ({ params: { slug } }))) satisfies GetStaticPaths;
 
 const { slug } = Astro.params;
 const data = ESPECIALIDADES[slug];
+const breadcrumb = breadcrumbSchema([
+  { name: 'Início', path: '/' },
+  { name: 'Especialidades', path: '/servicos/' },
+  { name: data.title, path: `/especialidade/${slug}/` },
+]);
 ---
-<Layout title={`${data.title} — Núcleo Affeto`} description={data.subtitle} styles={['/css/especialidade.css']}>
+<Layout title={`${data.title} — Núcleo Affeto`} description={data.subtitle} styles={['/css/especialidade.css']} jsonLd={[breadcrumb]}>
   <!-- ═══════════════ HERO ═══════════════ -->
   <section class="svc-hero" id="svcHero">
     <div class={`svc-hero-bg svc-bg-${slug}`} id="svcHeroBg"></div>

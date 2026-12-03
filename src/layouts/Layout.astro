@@ -13,9 +13,11 @@ interface Props {
   contact?: boolean;
   /** CSS extras da página, servidos de /public (ex.: ['/css/especialidade.css']) */
   styles?: string[];
+  /** Dados estruturados (JSON-LD) da página — ver src/data/schema.ts */
+  jsonLd?: object[];
 }
 
-const { title, description, contact = true, styles = [] } = Astro.props;
+const { title, description, contact = true, styles = [], jsonLd = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const ogImage = new URL(SITE.ogImage, SITE.url).href;
 ---
@@ -58,6 +60,9 @@ const ogImage = new URL(SITE.ogImage, SITE.url).href;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="/css/style.css" />
     {styles.map((href) => <link rel="stylesheet" href={href} />)}
+
+    <!-- Dados estruturados para buscadores: é JSON (dado), não código JavaScript -->
+    {jsonLd.map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />)}
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->
