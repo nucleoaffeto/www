@@ -69,12 +69,12 @@
 .svc-cta-box .btn-wa { background: #25D366; color: #fff; }
 
 /* Imagem de fundo do hero de cada especialidade */
-.svc-bg-avaliacao-neuropsicologica { background-image: url('/img/fundos/bg_neuro.jpg'); }
-.svc-bg-tdah-autismo               { background-image: url('/img/fundos/bg_tdah.jpg'); }
-.svc-bg-psicoterapia               { background-image: url('/img/fundos/bg_psico.jpg'); }
-.svc-bg-avaliacao-psicologica      { background-image: url('/img/fundos/bg_avpsico.jpg'); }
-.svc-bg-adi-r                      { background-image: url('/img/fundos/bg_adir.jpg'); }
-.svc-bg-escala-labirinto           { background-image: url('/img/fundos/bg_labirinto.jpg'); }
-.svc-bg-avaliacao-concursos        { background-image: url('/img/fundos/bg_concursos.jpg'); }
-.svc-bg-reabilitacao-cognitiva     { background-image: url('/img/fundos/bg_reab.jpg'); }
-.svc-bg-avaliacao-cirurgias        { background-image: url('/img/fundos/bg_cirurgia.jpg'); }
+.svc-bg-avaliacao-neuropsicologica { background-image: url('/img/fundos/avaliacao-neuropsicologica.webp'); }
+.svc-bg-tdah-autismo               { background-image: url('/img/fundos/tdah-autismo.webp'); }
+.svc-bg-psicoterapia               { background-image: url('/img/fundos/psicoterapia.webp'); }
+.svc-bg-avaliacao-psicologica      { background-image: url('/img/fundos/avaliacao-psicologica.webp'); }
+.svc-bg-adi-r                      { background-image: url('/img/fundos/adi-r.webp'); }
+.svc-bg-escala-labirinto           { background-image: url('/img/fundos/escala-labirinto.webp'); }
+.svc-bg-avaliacao-concursos        { background-image: url('/img/fundos/avaliacao-concursos.webp'); }
+.svc-bg-reabilitacao-cognitiva     { background-image: url('/img/fundos/reabilitacao-cognitiva.webp'); }
+.svc-bg-avaliacao-cirurgias        { background-image: url('/img/fundos/avaliacao-cirurgias.webp'); }

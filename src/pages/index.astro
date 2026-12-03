@@ -2,15 +2,16 @@
 import Layout from '../layouts/Layout.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import Icon from '../components/Icon.astro';
+import Img from '../components/Img.astro';
 import { SITE, SERVICES } from '../data/site';
 import { clinicSchema } from '../data/schema';
 
 const homeServices = SERVICES.filter((s) => s.home);
 
 const photos = [
-  { cls: 'aph-tall', src: '/img/clinica/foto-da-clinica.jpg', alt: 'Sala de atendimento da Núcleo Affeto' },
-  { cls: 'aph-short', src: '/img/clinica/foto-da-clinica-1.jpg', alt: 'Sala de espera da Núcleo Affeto' },
-  { cls: 'aph-short', src: '/img/clinica/foto-da-clinica-2.jpg', alt: 'Sala de atendimento da Núcleo Affeto', imgCls: 'aph-img-top' },
+  { cls: 'aph-tall', src: '/img/clinica/foto-da-clinica.webp', alt: 'Sala de atendimento da Núcleo Affeto' },
+  { cls: 'aph-short', src: '/img/clinica/foto-da-clinica-1.webp', alt: 'Sala de espera da Núcleo Affeto' },
+  { cls: 'aph-short', src: '/img/clinica/foto-da-clinica-2.webp', alt: 'Sala de atendimento da Núcleo Affeto', imgCls: 'aph-img-top' },
 ];
 
 const pillars = [
@@ -20,11 +21,11 @@ const pillars = [
 ];
 
 const convenios = [
-  { src: '/img/convenios/Unimed.png', name: 'Unimed' },
-  { src: '/img/convenios/sulamerica.png', name: 'SulAmérica' },
-  { src: '/img/convenios/bradesco.png', name: 'Bradesco Saúde' },
-  { src: '/img/convenios/porto.png', name: 'Porto Seguro' },
-  { src: '/img/convenios/medservice.png', name: 'Medservice' },
+  { src: '/img/convenios/unimed.webp', name: 'Unimed' },
+  { src: '/img/convenios/sulamerica.webp', name: 'SulAmérica' },
+  { src: '/img/convenios/bradesco.webp', name: 'Bradesco Saúde' },
+  { src: '/img/convenios/porto.webp', name: 'Porto Seguro' },
+  { src: '/img/convenios/medservice.webp', name: 'Medservice' },
 ];
 ---
 <Layout
@@ -57,7 +58,7 @@ const convenios = [
           <div class="hero-blob"></div>
           <div class="hero-blob2"></div>
           <div class="hero-img-wrap">
-            <img src="/img/hero-split.png" alt="Atendimento acolhedor no Núcleo Affeto" />
+            <Img src="/img/hero-split.webp" alt="Atendimento acolhedor no Núcleo Affeto" priority />
           </div>
           <div class="hero-badge">
             <div class="hero-badge-icon">🧠</div>
@@ -78,7 +79,7 @@ const convenios = [
         <div class="about-photos fade-up">
           {photos.map((p) => (
             <div class:list={['aph', p.cls]} data-gallery-open>
-              <img src={p.src} alt={p.alt} class={p.imgCls} />
+              <Img src={p.src} alt={p.alt} class={p.imgCls} />
               <div class="aph-overlay">
                 <span class="aph-overlay-text">
                   <Icon name="expand" />
@@ -140,7 +141,7 @@ const convenios = [
       <div class="convenios-grid">
         {convenios.map((c) => (
           <div class="conv-logo">
-            <img src={c.src} alt={c.name} />
+            <Img src={c.src} alt={c.name} />
           </div>
         ))}
       </div>

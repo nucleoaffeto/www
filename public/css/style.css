@@ -52,7 +52,7 @@ h1,h2,h3,h4,h5 {
   line-height: 1.2;
 }
 a { text-decoration: none; color: inherit; }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
 ul { list-style: none; }
 
 /* ─── Helpers ─── */
@@ -660,7 +660,7 @@ ul { list-style: none; }
 .banner-grad {
   padding: 72px 0;
   background: linear-gradient(rgba(143, 186, 201, 0.9), rgba(143, 186, 201, 0.9)), 
-url('/img/clinica/114b092f-488e-4656-8063-e9cd52a8d542.jpeg') center/cover no-repeat fixed;
+url('/img/clinica/profissional-estante.webp') center/cover no-repeat fixed;
   text-align: center;
 }
 .banner-grad h2 {
@@ -727,6 +727,8 @@ url('/img/clinica/114b092f-488e-4656-8063-e9cd52a8d542.jpeg') center/cover no-re
   box-shadow: var(--shadow-sm);
 }
 .conv-logo img {
+  width: auto;
+  height: auto;
   max-height: 50px;
   max-width: 150px;
   object-fit: contain;
@@ -1183,7 +1185,7 @@ footer {
 
 /* Hero Sobre / Serviços */
 .hero-sobre {
-  background: url('/img/fundos/background-1.jpg') center/cover no-repeat fixed;
+  background: url('/img/fundos/geral.webp') center/cover no-repeat fixed;
   position: relative;
   min-height: 250px;
   padding: 120px 20px;
@@ -1253,7 +1255,7 @@ footer {
 /* CTA */
 .cta-section {
   padding: 80px 0;
-  background: linear-gradient(rgba(143, 186, 201, 0.9), rgba(143, 186, 201, 0.9)), url('/img/clinica/114b092f-488e-4656-8063-e9cd52a8d542.jpeg') center/cover no-repeat fixed;
+  background: linear-gradient(rgba(143, 186, 201, 0.9), rgba(143, 186, 201, 0.9)), url('/img/clinica/profissional-estante.webp') center/cover no-repeat fixed;
   color: var(--navy);
 }
 .cta-section h2 {

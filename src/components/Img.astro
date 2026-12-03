@@ -1,0 +1,28 @@
+---
+// <img> com width/height lidos do arquivo em /public no build (evita a página "pular"
+// enquanto carrega — CLS) e carregamento preguiçoso por padrão.
+// Use eager para imagens visíveis logo ao abrir a página; priority para a imagem principal (LCP).
+import sharp from 'sharp';
+import path from 'node:path';
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'alt' | 'width' | 'height' | 'loading'> {
+  src: string;
+  alt: string;
+  eager?: boolean;
+  priority?: boolean;
+}
+
+const { src, alt, eager = false, priority = false, ...attrs } = Astro.props;
+const { width, height } = await sharp(path.join(process.cwd(), 'public', src)).metadata();
+---
+<img
+  src={src}
+  alt={alt}
+  width={width}
+  height={height}
+  loading={eager || priority ? 'eager' : 'lazy'}
+  decoding="async"
+  fetchpriority={priority ? 'high' : undefined}
+  {...attrs}
+/>

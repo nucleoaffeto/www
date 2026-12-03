@@ -1,6 +1,7 @@
 ---
 // Comportamento (abrir/fechar, navegação) em public/js/script.js via atributos data-*.
 import Icon from './Icon.astro';
+import Img from './Img.astro';
 import { GALLERY } from '../data/site';
 ---
 <div class="gallery-modal" id="galleryModal" role="dialog" aria-modal="true" aria-label="Galeria da clínica">
@@ -16,7 +17,7 @@ import { GALLERY } from '../data/site';
     <div class="gallery-grid">
       {GALLERY.map((img, i) => (
         <div class="gallery-thumb" data-lightbox-index={i}>
-          <img src={img.src} alt={img.alt} loading="lazy" />
+          <Img src={img.src} alt={img.alt} />
           <div class="gallery-thumb-overlay"><Icon name="zoom" /></div>
         </div>
       ))}

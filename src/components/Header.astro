@@ -1,5 +1,6 @@
 ---
 import { NAV } from '../data/site';
+import Img from './Img.astro';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
@@ -8,7 +9,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   <div class="container">
     <div class="header-inner">
       <a href="/" class="logo">
-        <img src="/img/logos/logo-nucleo-affeto-horizontal-300x101.png" alt="Núcleo Affeto" />
+        <Img src="/img/logos/logo-nucleo-affeto-horizontal-300x101.png" alt="Núcleo Affeto" eager />
         <span class="logo-text">Núcleo <span>Affeto</span></span>
       </a>
 

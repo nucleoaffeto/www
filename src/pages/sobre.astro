@@ -1,34 +1,35 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Img from '../components/Img.astro';
 import { SITE } from '../data/site';
 
 const team = [
   {
-    photo: '/img/equipe/Thais.png',
+    photo: '/img/equipe/thais.webp',
     alt: 'Dra. Thais',
     title: 'Prazer, eu sou a Thais Mendes!',
     bio: 'Psicóloga com Pós-Graduação em Neuropsicologia e em Psicologia Existencial Humanista Fenomenológica. Possui Certificação Internacional no Autism Diagnostic Interview Revised (ADI-R) pela Universidade de Barcelona e capacitação na Escala Labirinto de Psicologia. Com formação em Psicopatologia da Infância e Adolescência e Terapia Cognitivo Comportamental (TCC). Coautora do livro “Guia para o TDAH: do Diagnóstico à Intervenção” e Proprietária da Affeto Núcleo de Neurodesenvolvimento.',
   },
   {
-    photo: '/img/equipe/Marcelo.png',
+    photo: '/img/equipe/marcelo.webp',
     alt: 'Marcelo',
     title: 'Prazer, eu sou Marcelo!',
     bio: 'Olá, sou Marcelo, Psicólogo Clínico, com abordagem em Terapia Cognitivo Comportamental, e estou à disposição para conversar e entender mais sobre as suas emoções. Psicólogo Clínico com especialização em Suicidologia e Atenção Centrada na Pessoa.',
   },
   {
-    photo: '/img/equipe/clara.jpg',
+    photo: '/img/equipe/clara.webp',
     alt: 'Clara',
     title: 'Prazer, eu sou a Clara Bertolino!',
     bio: 'Psicóloga clínica, atuo com base na Terapia Cognitivo-Comportamental (TCC), com atendimento fundamentado em evidências e escuta clínica qualificada. Atuo principalmente com mães, famílias e crianças, oferecendo suporte emocional diante dos desafios da gestação, do puerpério e dos vínculos iniciais.',
   },
   {
-    photo: '/img/equipe/aline.jpg',
+    photo: '/img/equipe/aline.webp',
     alt: 'Aline',
     title: 'Prazer, eu sou a Aline Araujo!',
     bio: 'Sou psicóloga clínica. Minha atuação é fundamentada na psicanálise, integrada à neuropsicologia e à compreensão das dinâmicas familiares. Pós-graduanda em Neuropsicologia e Neuropsicanálise. Formação em Psicologia Familiar (orientação e intervenção terapêutica). Em formação em: Obesidade e Emagrecimento, Psicopatologia e Psicanálise.',
   },
   {
-    photo: '/img/equipe/amanda.jpg',
+    photo: '/img/equipe/amanda.webp',
     alt: 'Amanda',
     title: 'Prazer, eu sou a Amanda Castelhone!',
     bio: 'Psicóloga Clínica, especialista em Terapia Cognitivo-Comportamental (TCC) e pós-graduanda em Neuropsicologia. Minha atuação é dedicada ao atendimento clínico direcionado ao cuidado de mulheres e crianças. Desenvolvo um trabalho focado na reestruturação cognitiva, regulação emocional, desenvolvimento infantil e fortalecimento da autoestima feminina.',
@@ -51,7 +52,7 @@ const team = [
     <div class="container">
       <div class="about-grid">
         <div class="about-img-wrap fade-up">
-          <img src="/img/clinica/thumb-sobre.jpeg" alt="Espaço da Núcleo Affeto" />
+          <Img src="/img/clinica/detalhe-estante.webp" alt="Espaço da Núcleo Affeto" priority />
         </div>
         <div class="fade-up delay-2 about-text">
           <h2 class="section-title">Núcleo <span class="accent-word">Affeto</span></h2>
@@ -76,7 +77,7 @@ const team = [
         {team.map((m) => (
           <div class="team-card-premium">
             <div class="team-photo">
-              <img src={m.photo} alt={m.alt} />
+              <Img src={m.photo} alt={m.alt} />
             </div>
             <h3>{m.title}</h3>
             <p>{m.bio}</p>

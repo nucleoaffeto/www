@@ -129,12 +129,12 @@ export const SERVICES: Service[] = [
 ];
 
 export const GALLERY = [
-  { src: '/img/clinica/114b092f-488e-4656-8063-e9cd52a8d542.jpeg', alt: 'Profissional com estante' },
-  { src: '/img/clinica/450b43d4-c307-4c52-a801-f410c68db3e4.jpeg', alt: 'Sala de espera com poltronas azuis' },
-  { src: '/img/clinica/4a2dce2c-e0a2-4006-9d58-fe4a0fb883c9.jpeg', alt: 'Sala de atendimento sofá bege' },
-  { src: '/img/clinica/75e0ba05-e60f-459c-bac5-d4d527f4c684.jpeg', alt: 'Mesa de trabalho e estante' },
-  { src: '/img/clinica/5345ca78-e64d-405c-9162-9722e561c3fc.jpeg', alt: 'Mesa branca com cadeira' },
-  { src: '/img/clinica/8bef677d-1f1e-4313-9093-4a31f17efd6c.jpeg', alt: 'Poltrona com tapete chevron' },
-  { src: '/img/clinica/b520aff5-e9eb-4b27-af7b-96050cb5990c.jpeg', alt: 'Poltrona Aqui tem Amor' },
-  { src: '/img/clinica/thumb-sobre.jpeg', alt: 'Detalhe decorativo da estante' },
+  { src: '/img/clinica/profissional-estante.webp', alt: 'Profissional com estante' },
+  { src: '/img/clinica/sala-de-espera.webp', alt: 'Sala de espera com poltronas azuis' },
+  { src: '/img/clinica/sala-atendimento-sofa.webp', alt: 'Sala de atendimento sofá bege' },
+  { src: '/img/clinica/mesa-de-trabalho.webp', alt: 'Mesa de trabalho e estante' },
+  { src: '/img/clinica/mesa-branca.webp', alt: 'Mesa branca com cadeira' },
+  { src: '/img/clinica/poltrona-tapete.webp', alt: 'Poltrona com tapete chevron' },
+  { src: '/img/clinica/poltrona-aqui-tem-amor.webp', alt: 'Poltrona Aqui tem Amor' },
+  { src: '/img/clinica/detalhe-estante.webp', alt: 'Detalhe decorativo da estante' },
 ];
