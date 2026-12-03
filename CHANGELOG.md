@@ -1,5 +1,25 @@
 # Changelog
 
+## v1.1.1 — 2026-12-02
+
+Correções de validação HTML/CSS (W3C). Site em produção em https://nucleoaffeto.com.
+
+### Corrigido
+- Seletor de idioma: `role="group"` estava no `<li>` (um item de lista não pode ter outro papel); agora fica
+  num `<div>` dentro do `<li>`.
+- Ampliação da galeria: a imagem não tinha `src`; agora começa com a primeira foto (oculta até abrir, com
+  carregamento preguiçoso).
+- Página de Contato: o mapa estava num `<section>` sem título; agora é um `<div>`.
+- CSS: removido `word-break: break-word` (em desuso e redundante) e trocado `clip` por `clip-path` em `.sr-only`.
+- Removido o texto "Foto da clínica" dos dicionários, que deixou de ser usado.
+
+### Validado
+- **HTML (W3C Nu HTML Checker):** as 40 páginas geradas (13 páginas × 3 idiomas + 404) sem erros e sem avisos;
+  páginas em produção conferidas pelo endereço também sem erros e sem avisos.
+- **CSS (W3C CSS Validator):** `style.css` e `especialidade.css` sem erros. Avisos restantes são esperados:
+  prefixos de navegador (`-webkit-font-smoothing`, `-webkit-backdrop-filter`) e variáveis CSS, que o validador
+  não verifica.
+
 ## v1.1.0 — 2026-12-02
 
 Site em três idiomas (português, inglês e espanhol) e páginas de especialidade mais limpas.
