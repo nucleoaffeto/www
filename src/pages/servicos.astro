@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ServiceCard from '../components/ServiceCard.astro';
-import Icon from '../components/Icon.astro';
 import { SITE, SERVICES } from '../data/site';
 ---
 <Layout
@@ -31,10 +30,7 @@ import { SITE, SERVICES } from '../data/site';
       <h2>Pronto para começar sua jornada?</h2>
       <p>Entre em contato e nossa equipe irá orientá-lo sobre a melhor especialidade para o seu caso.</p>
       <div class="cta-btns-center">
-        <a href={SITE.whatsapp} target="_blank" class="btn btn-primary">
-          <Icon name="whatsapp" size={16} />
-          Falar no WhatsApp
-        </a>
+        <a href={SITE.whatsapp} target="_blank" class="btn btn-primary">Agendar consulta</a>
       </div>
     </div>
   </section>
