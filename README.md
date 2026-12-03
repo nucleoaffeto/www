@@ -29,17 +29,21 @@ public/                  arquivos servidos como estão — todo CSS e JS do site
 └── favicon.ico, favicon.svg, apple-touch-icon.png, icon-192.png, icon-512.png, site.webmanifest
                          ícones do site, gerados a partir do símbolo (no 16px só o coração, para ficar legível)
 src/
+├── i18n/                idiomas (ver "Idiomas" abaixo)
+│   ├── routes.ts        idiomas e endereços de cada página nos 3 idiomas
+│   ├── pt.ts            todos os textos em português (referência)
+│   ├── en.ts / es.ts    os mesmos textos em inglês (EUA) e espanhol (Espanha)
+│   └── index.ts         useTranslations(locale) + verificação de traduções no build
 ├── data/
-│   ├── site.ts          telefone, WhatsApp, e-mail, endereço, redes sociais, lista de especialidades, galeria
-│   └── especialidades.ts conteúdo das páginas /especialidade/[slug]
-├── components/          Header, Footer, ContactSection, Gallery, ServiceCard, Icon
-├── layouts/Layout.astro <head> (SEO, Open Graph, CSS/JS de /public) + estrutura comum
+│   ├── site.ts          dados que não mudam com o idioma: telefone, e-mail, endereço, imagens, ícones
+│   └── schema.ts        dados estruturados (JSON-LD) no idioma da página
+├── components/          Header (com as bandeiras), Footer, ContactSection, Gallery, ServiceCard, Flag, Icon, Img
+├── layouts/Layout.astro <head> (SEO, hreflang, Open Graph, CSS/JS de /public) + estrutura comum
+├── views/               conteúdo de cada página, igual para os 3 idiomas
+│   └── HomeView, AboutView, ServicesView, ContactView, SpecialtyView
 └── pages/
-    ├── index.astro      /
-    ├── sobre.astro      /sobre
-    ├── servicos.astro   /servicos
-    ├── contato.astro    /contato
-    └── especialidade/[slug].astro   /especialidade/<slug> (9 páginas geradas)
+    ├── [...path].astro  rota única: gera todas as páginas × idiomas a partir de i18n/routes.ts
+    └── 404.astro        página de erro (português, com links para inglês e espanhol)
 ```
 
 Regra: as páginas e componentes não têm `<script>`, `<style>`, `style="..."` nem `onclick`/`onerror`.
@@ -48,12 +52,33 @@ Uma página que precisa de CSS extra passa `styles={['/css/arquivo.css']}` para 
 Única exceção: dados estruturados (`<script type="application/ld+json">`), que são JSON e não código —
 ficam em `src/data/schema.ts` e são passados ao `Layout` via `jsonLd={[...]}`.
 
+## Idiomas
+
+O site tem três idiomas, com o i18n do Astro (`astro.config.mjs`):
+
+| Idioma | Endereços | Exemplo |
+|---|---|---|
+| Português (padrão) | sem prefixo | `/sobre/`, `/especialidade/adi-r/` |
+| Inglês (EUA) | `/en/` | `/en/about/`, `/en/specialty/adi-r/` |
+| Espanhol (Espanha) | `/es/` | `/es/sobre-nosotros/`, `/es/especialidad/adi-r/` |
+
+- As bandeiras no cabeçalho levam para a **mesma página** no outro idioma. Não há redirecionamento automático
+  pelo idioma do navegador.
+- Cada página informa aos buscadores as versões nos outros idiomas (`hreflang` no `<head>` e no sitemap).
+- **Textos:** `src/i18n/pt.ts`, `en.ts` e `es.ts` têm exatamente a mesma estrutura. Se faltar uma chave ou um item
+  de lista em algum idioma, o build para e mostra o que falta.
+- **Endereços:** `src/i18n/routes.ts`. Mudar um endereço publicado faz o Google perder o histórico daquela página.
+
 ### Tarefas comuns
 
 - **Mudar telefone, e-mail ou endereço:** `src/data/site.ts`
-- **Editar o texto de uma especialidade:** `src/data/especialidades.ts`
-- **Adicionar uma especialidade:** inclua-a em `SERVICES` (`site.ts`) e em `ESPECIALIDADES` (`especialidades.ts`) com o mesmo `slug`, e a imagem de fundo `.svc-bg-<slug>` em `public/css/especialidade.css`
-- **Equipe (página Sobre):** `src/pages/sobre.astro`
+- **Editar um texto:** procure-o em `src/i18n/pt.ts` e altere a mesma chave em `en.ts` e `es.ts`
+- **Adicionar uma especialidade:**
+  1. `src/i18n/routes.ts`: a chave em `SPECIALTY_KEYS` e os endereços nos 3 idiomas em `SPECIALTY_SLUGS`
+  2. `src/data/site.ts`: entrada em `SERVICES` (ícone) e em `SPECIALTY_ICONS` (emojis)
+  3. `src/i18n/pt.ts`, `en.ts`, `es.ts`: os textos em `specialties`
+  4. `public/css/especialidade.css`: a imagem de fundo `.svc-bg-<chave>`
+- **Equipe (página Sobre):** textos em `about.team` (`src/i18n/*.ts`), fotos em `TEAM_PHOTOS` (`src/data/site.ts`)
 - **Verificar no Google Search Console:** cole o código em `googleSiteVerification` (`src/data/site.ts`), ou verifique pelo Google Tag Manager
 
 ## Publicação

@@ -1,13 +1,21 @@
 ---
 import Icon from './Icon.astro';
-import { SITE, SERVICES } from '../data/site';
+import { SITE, SERVICES, phoneFor } from '../data/site.ts';
+import { useTranslations, pathFor, type Locale } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const city = t.address.country ? `${SITE.address.city}, ${t.address.country}` : SITE.address.city;
 ---
 <footer>
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="logo-text">Núcleo <span>Affeto</span></div>
-        <p>Um núcleo de neurodesenvolvimento dedicado ao bem-estar, desenvolvimento e saúde mental de crianças, adolescentes e adultos.</p>
+        <p>{t.footer.about}</p>
         <div class="footer-socials">
           <a href={SITE.socials.facebook} class="fs-icon" aria-label="Facebook" target="_blank"><Icon name="facebook" /></a>
           <a href={SITE.socials.instagram} class="fs-icon" aria-label="Instagram" target="_blank"><Icon name="instagram" /></a>
@@ -17,25 +25,25 @@ import { SITE, SERVICES } from '../data/site';
       </div>
 
       <div class="footer-col">
-        <h2>Mapa do site</h2>
+        <h2>{t.footer.sitemap}</h2>
         <ul>
-          <li><a href="/">Início</a></li>
-          <li><a href="/sobre/">A clínica</a></li>
-          <li><a href="/sobre/#equipe">Nossa equipe</a></li>
-          <li><a href="/servicos/">Especialidades</a></li>
-          <li><a href="/contato/">Contato</a></li>
+          <li><a href={pathFor(locale, { page: 'home' })}>{t.nav.home}</a></li>
+          <li><a href={pathFor(locale, { page: 'about' })}>{t.nav.about}</a></li>
+          <li><a href={`${pathFor(locale, { page: 'about' })}#equipe`}>{t.footer.team}</a></li>
+          <li><a href={pathFor(locale, { page: 'services' })}>{t.nav.services}</a></li>
+          <li><a href={pathFor(locale, { page: 'contact' })}>{t.nav.contact}</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h2>Especialidades</h2>
+        <h2>{t.footer.specialties}</h2>
         <ul>
-          {SERVICES.map((s) => <li><a href={`/especialidade/${s.slug}/`}>{s.short}</a></li>)}
+          {SERVICES.map((s) => <li><a href={pathFor(locale, { specialty: s.key })}>{t.specialties[s.key].card.short}</a></li>)}
         </ul>
       </div>
 
       <div class="footer-col">
-        <h2>Contato</h2>
+        <h2>{t.footer.contact}</h2>
         <ul class="footer-contact">
           <li>
             <Icon name="mail" />
@@ -43,18 +51,18 @@ import { SITE, SERVICES } from '../data/site';
           </li>
           <li>
             <Icon name="phone" />
-            <a href={SITE.phoneHref}>{SITE.phone}</a>
+            <a href={SITE.phoneHref}>{phoneFor(locale)}</a>
           </li>
           <li>
             <Icon name="pin" />
-            <span>{SITE.address.line1}<br />{SITE.address.line2}<br />{SITE.address.city}<br />CEP {SITE.address.cep}</span>
+            <span>{SITE.address.line1}<br />{SITE.address.line2}<br />{city}<br />{t.address.postalCode} {SITE.address.cep}</span>
           </li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>© {new Date().getFullYear()} Núcleo Affeto. Todos os direitos reservados.</span>
+      <span>© {new Date().getFullYear()} Núcleo Affeto. {t.footer.rights}</span>
     </div>
   </div>
 </footer>

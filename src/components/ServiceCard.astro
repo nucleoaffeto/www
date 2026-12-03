@@ -1,22 +1,26 @@
 ---
 import Icon from './Icon.astro';
-import type { Service } from '../data/site';
+import type { LineIcon } from '../data/site.ts';
+import { useTranslations, pathFor, type Locale, type SpecialtyKey } from '../i18n/index.ts';
 
 interface Props {
-  service: Service;
+  locale: Locale;
+  service: { key: SpecialtyKey; icon: LineIcon };
   delay?: number;
   /** Nível do título do cartão: 3 quando a lista está sob um <h2> (padrão), 2 quando está direto sob o <h1> */
   headingLevel?: 2 | 3;
 }
-const { service, delay = 0, headingLevel = 3 } = Astro.props;
+const { locale, service, delay = 0, headingLevel = 3 } = Astro.props;
+const t = useTranslations(locale);
+const card = t.specialties[service.key].card;
 const Heading = `h${headingLevel}`;
 ---
 <div class:list={['srv-card', 'fade-up', delay > 0 && `delay-${delay}`]}>
   <div class="srv-icon srv-icon-line"><Icon name={service.icon} /></div>
-  <Heading>{service.title}</Heading>
-  <p>{service.description}</p>
-  <a href={`/especialidade/${service.slug}/`} class="srv-link">
-    Saiba mais
+  <Heading>{card.title}</Heading>
+  <p>{card.description}</p>
+  <a href={pathFor(locale, { specialty: service.key })} class="srv-link">
+    {t.serviceCard.more}
     <Icon name="chevron" />
   </a>
 </div>

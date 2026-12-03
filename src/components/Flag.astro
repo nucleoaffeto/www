@@ -1,0 +1,31 @@
+---
+// Bandeiras do seletor de idioma, em SVG (emojis de bandeira não aparecem no Windows).
+// Versões simplificadas, legíveis em tamanho de ícone (24×16 px).
+interface Props {
+  code: 'br' | 'us' | 'es';
+}
+const { code } = Astro.props;
+const stripes = Array.from({ length: 13 }, (_, i) => i).filter((i) => i % 2 === 1);
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" aria-hidden="true" focusable="false">
+  {code === 'br' && (
+    <>
+      <rect width="30" height="20" fill="#009C3B" />
+      <polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#FFDF00" />
+      <circle cx="15" cy="10" r="4.6" fill="#002776" />
+    </>
+  )}
+  {code === 'es' && (
+    <>
+      <rect width="30" height="20" fill="#AA151B" />
+      <rect y="5" width="30" height="10" fill="#F1BF00" />
+    </>
+  )}
+  {code === 'us' && (
+    <>
+      <rect width="30" height="20" fill="#B22234" />
+      {stripes.map((i) => <rect y={(20 / 13) * i} width="30" height={20 / 13} fill="#FFFFFF" />)}
+      <rect width="12" height={(20 / 13) * 7} fill="#3C3B6E" />
+    </>
+  )}
+</svg>

@@ -1,32 +1,66 @@
 ---
-import { NAV } from '../data/site';
 import Img from './Img.astro';
+import Flag from './Flag.astro';
+import { useTranslations, pathFor, alternatesFor, LOCALE_INFO, type Locale, type Route, type PageKey } from '../i18n/index.ts';
 
-// Links do menu terminam com "/" (ex.: /sobre/); as páginas de especialidade contam como "Especialidades".
-const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
-const isActive = (href: string) =>
-  href === '/' ? path === '/' : path.startsWith(href) || (href === '/servicos/' && path.startsWith('/especialidade/'));
+interface Props {
+  locale: Locale;
+  /** Página atual (null na 404) — usada para marcar o menu e para a troca de idioma */
+  route: Route | null;
+}
+const { locale, route } = Astro.props;
+const t = useTranslations(locale);
+
+const nav: { page: PageKey; label: string }[] = [
+  { page: 'home', label: t.nav.home },
+  { page: 'about', label: t.nav.about },
+  { page: 'services', label: t.nav.services },
+  { page: 'contact', label: t.nav.contact },
+];
+// As páginas de especialidade contam como "Especialidades" no menu
+const activePage = route ? ('page' in route ? route.page : 'services') : null;
+
+// Troca de idioma leva para a MESMA página no outro idioma (na 404, para a página inicial)
+const languages = (route ? alternatesFor(route) : alternatesFor({ page: 'home' })).map((a) => ({
+  ...a,
+  ...LOCALE_INFO[a.locale],
+}));
 ---
 <header id="header">
   <div class="container">
     <div class="header-inner">
-      <a href="/" class="logo">
+      <a href={pathFor(locale, { page: 'home' })} class="logo">
         <Img src="/img/logos/logo-nucleo-affeto-horizontal-300x101.png" alt="Núcleo Affeto" eager />
         <span class="logo-text">Núcleo <span>Affeto</span></span>
       </a>
 
       <nav>
         <ul class="nav-links" id="navLinks">
-          {NAV.map((item) => (
-            <li><a href={item.href} class:list={[{ active: isActive(item.href) }]}>{item.label}</a></li>
+          {nav.map((item) => (
+            <li><a href={pathFor(locale, { page: item.page })} class:list={[{ active: activePage === item.page }]}>{item.label}</a></li>
           ))}
           <li>
-            <a href="/contato/" class="btn btn-primary btn-sm">Agendar consulta</a>
+            <a href={pathFor(locale, { page: 'contact' })} class="btn btn-primary btn-sm">{t.nav.cta}</a>
+          </li>
+          <li class="lang-switch" role="group" aria-label={t.nav.language}>
+            {languages.map((l) => (
+              <a
+                href={l.path}
+                hreflang={l.locale}
+                lang={l.locale}
+                title={l.label}
+                class:list={['lang-flag', { active: l.locale === locale }]}
+                aria-current={l.locale === locale ? 'true' : undefined}
+              >
+                <Flag code={l.flag} />
+                <span class="sr-only">{l.label}</span>
+              </a>
+            ))}
           </li>
         </ul>
       </nav>
 
-      <button class="hamburger" id="hamburger" aria-label="Menu">
+      <button class="hamburger" id="hamburger" aria-label={t.nav.menu}>
         <span></span><span></span><span></span>
       </button>
     </div>

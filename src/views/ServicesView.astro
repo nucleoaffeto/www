@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import { SITE, SERVICES } from '../data/site.ts';
+import { useTranslations, type Locale } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const s = t.services;
+---
+<Layout locale={locale} route={{ page: 'services' }} title={t.meta.services.title} description={t.meta.services.description}>
+  <section class="hero-sobre">
+    <div class="hero-sobre-overlay"></div>
+    <div class="container hero-sobre-content fade-up">
+      <span class="eyebrow eyebrow-light">{s.eyebrow}</span>
+      <h1>{s.title}</h1>
+      <p>{s.text}</p>
+    </div>
+  </section>
+
+  <section class="services-list">
+    <div class="container">
+      <div class="srv-grid">
+        {SERVICES.map((service, i) => <ServiceCard locale={locale} service={service} delay={i % 6} headingLevel={2} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="banner-grad">
+    <div class="container">
+      <span class="eyebrow eyebrow-navy">{s.ctaEyebrow}</span>
+      <h2>{s.ctaTitle}</h2>
+      <p>{s.ctaText}</p>
+      <div class="cta-btns-center">
+        <a href={SITE.whatsapp} target="_blank" class="btn btn-primary">{s.cta}</a>
+      </div>
+    </div>
+  </section>
+</Layout>

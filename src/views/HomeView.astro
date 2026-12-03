@@ -1,0 +1,133 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Icon from '../components/Icon.astro';
+import Img from '../components/Img.astro';
+import { SITE, SERVICES, HOME_PHOTOS, PILLAR_ICONS, CONVENIOS } from '../data/site.ts';
+import { clinicSchema } from '../data/schema.ts';
+import { useTranslations, pathFor, type Locale } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const h = t.home;
+const homeServices = SERVICES.filter((s) => s.home);
+---
+<Layout locale={locale} route={{ page: 'home' }} title={t.meta.home.title} description={t.meta.home.description} jsonLd={[clinicSchema(locale)]}>
+  <!-- ═══════════════ HERO (Split) ═══════════════ -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <span class="eyebrow">{h.eyebrow}</span>
+          <h1>{h.h1Before} <span class="accent-word">{h.h1Accent}</span> {h.h1After}</h1>
+          <p class="hero-tagline">{h.tagline} <span class="accent-word">{h.taglineAccent}</span></p>
+          <p>{h.intro}</p>
+          <div class="hero-btns">
+            <a href={SITE.whatsapp} target="_blank" class="btn btn-wa">
+              <Icon name="whatsapp-full" size={16} />
+              {h.ctaContact}
+            </a>
+            <a href={pathFor(locale, { page: 'services' })} class="btn btn-ghost">
+              {h.ctaServices}
+              <Icon name="chevron" size={16} />
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual fade-up delay-2">
+          <div class="hero-blob"></div>
+          <div class="hero-blob2"></div>
+          <div class="hero-img-wrap">
+            <Img src="/img/hero-split.webp" alt={h.heroImageAlt} priority />
+          </div>
+          <div class="hero-badge">
+            <div class="hero-badge-icon">🧠</div>
+            <div class="hero-badge-text">
+              <div class="hero-badge-title">{h.badgeTitle}</div>
+              <div class="hero-badge-sub">{h.badgeText}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ QUEM SOMOS ═══════════════ -->
+  <section class="about-home">
+    <div class="container">
+      <div class="about-home-grid">
+        <div class="about-photos fade-up">
+          {HOME_PHOTOS.map((p, i) => (
+            <div class:list={['aph', p.cls]} data-gallery-open>
+              <Img src={p.src} alt={h.photoAlts[i]} class={p.imgCls} />
+              <div class="aph-overlay">
+                <span class="aph-overlay-text">
+                  <Icon name="expand" />
+                  {h.viewGallery}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="about-home-text fade-up delay-2">
+          <span class="eyebrow">{h.aboutEyebrow}</span>
+          <h2 class="section-title">{h.aboutTitle} <span class="accent-word">{h.aboutTitleAccent}</span></h2>
+          <p class="section-sub">{h.aboutText1}<br /><br />{h.aboutText2}</p>
+
+          <ul class="pillar-list">
+            {h.pillars.map((p, i) => (
+              <li class="pillar-item">
+                <div class="pi-icon"><Icon name={PILLAR_ICONS[i]} /></div>
+                <div>
+                  <div class="pi-title">{p.title}</div>
+                  <div class="pi-desc">{p.text}</div>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <a href={pathFor(locale, { page: 'about' })} class="btn btn-outline">{h.aboutCta}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ ESPECIALIDADES ═══════════════ -->
+  <section class="services-home">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="eyebrow">{h.servicesEyebrow}</span>
+        <h2 class="section-title">{h.servicesTitle} <span class="accent-word">{h.servicesTitleAccent}</span></h2>
+        <p class="section-sub">{h.servicesText}</p>
+      </div>
+
+      <div class="srv-grid">
+        {homeServices.map((s, i) => <ServiceCard locale={locale} service={s} delay={i} />)}
+      </div>
+
+      <div class="section-cta fade-up">
+        <a href={pathFor(locale, { page: 'services' })} class="btn btn-outline">{h.servicesCta}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CONVÊNIOS ═══════════════ -->
+  <section class="banner-grad">
+    <div class="container">
+      <span class="eyebrow eyebrow-navy">{h.insuranceEyebrow}</span>
+      <h2>{h.insuranceTitle}</h2>
+      <p>{h.insuranceTextBefore} <strong>{h.insuranceTextStrong}</strong> {h.insuranceTextAfter}</p>
+      <div class="convenios-grid">
+        {CONVENIOS.map((c) => (
+          <div class="conv-logo">
+            <Img src={c.src} alt={c.name} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

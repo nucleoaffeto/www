@@ -2,22 +2,29 @@
 // Comportamento (abrir/fechar, navegação) em public/js/script.js via atributos data-*.
 import Icon from './Icon.astro';
 import Img from './Img.astro';
-import { GALLERY } from '../data/site';
+import { GALLERY_IMAGES } from '../data/site.ts';
+import { useTranslations, type Locale } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale).gallery;
 ---
-<div class="gallery-modal" id="galleryModal" role="dialog" aria-modal="true" aria-label="Galeria da clínica">
+<div class="gallery-modal" id="galleryModal" role="dialog" aria-modal="true" aria-label={t.label}>
   <div class="gallery-modal-inner">
     <div class="gallery-modal-header">
       <div>
-        <h2>Nossa clínica</h2>
-        <p>Conheça os espaços do Núcleo Affeto — clique em qualquer foto para ampliar</p>
+        <h2>{t.title}</h2>
+        <p>{t.text}</p>
       </div>
-      <button class="modal-close-btn" data-gallery-close aria-label="Fechar galeria">✕</button>
+      <button class="modal-close-btn" data-gallery-close aria-label={t.close}>✕</button>
     </div>
 
     <div class="gallery-grid">
-      {GALLERY.map((img, i) => (
+      {GALLERY_IMAGES.map((src, i) => (
         <div class="gallery-thumb" data-lightbox-index={i}>
-          <Img src={img.src} alt={img.alt} />
+          <Img src={src} alt={t.alts[i]} />
           <div class="gallery-thumb-overlay"><Icon name="zoom" /></div>
         </div>
       ))}
@@ -25,12 +32,12 @@ import { GALLERY } from '../data/site';
   </div>
 </div>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização de foto">
-  <button class="lb-close" data-lightbox-close aria-label="Fechar">✕</button>
-  <button class="lb-nav lb-prev" id="lbPrev" data-lightbox-nav="-1" aria-label="Anterior">‹</button>
-  <button class="lb-nav lb-next" id="lbNext" data-lightbox-nav="1" aria-label="Próxima">›</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label={t.viewer}>
+  <button class="lb-close" data-lightbox-close aria-label={t.closeViewer}>✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" data-lightbox-nav="-1" aria-label={t.prev}>‹</button>
+  <button class="lb-nav lb-next" id="lbNext" data-lightbox-nav="1" aria-label={t.next}>›</button>
   <div class="lightbox-img-wrap">
-    <img class="lightbox-img" id="lightboxImg" alt="Foto da clínica" />
+    <img class="lightbox-img" id="lightboxImg" alt={t.photo} />
   </div>
-  <p class="lightbox-counter" id="lbCounter">1 / {GALLERY.length}</p>
+  <p class="lightbox-counter" id="lbCounter">1 / {GALLERY_IMAGES.length}</p>
 </div>

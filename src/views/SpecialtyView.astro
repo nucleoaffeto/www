@@ -1,0 +1,100 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, SERVICES, SPECIALTY_TOPIC_ICONS } from '../data/site.ts';
+import { breadcrumbSchema } from '../data/schema.ts';
+import { useTranslations, pathFor, type Locale, type SpecialtyKey } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+  specialty: SpecialtyKey;
+}
+const { locale, specialty } = Astro.props;
+const t = useTranslations(locale);
+const p = t.specialty;
+const data = t.specialties[specialty];
+const topicIcons = SPECIALTY_TOPIC_ICONS[specialty];
+const serviceIcon = (key: SpecialtyKey) => SERVICES.find((s) => s.key === key)!.icon;
+const route = { specialty };
+const breadcrumb = breadcrumbSchema([
+  { name: p.breadcrumbHome, path: pathFor(locale, { page: 'home' }) },
+  { name: p.breadcrumbServices, path: pathFor(locale, { page: 'services' }) },
+  { name: data.title, path: pathFor(locale, route) },
+]);
+---
+<Layout locale={locale} route={route} title={`${data.title}${t.meta.specialtyTitleSuffix}`} description={data.subtitle} styles={['/css/especialidade.css']} jsonLd={[breadcrumb]}>
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="svc-hero" id="svcHero">
+    <div class={`svc-hero-bg svc-bg-${specialty}`} id="svcHeroBg"></div>
+    <div class="svc-hero-overlay"></div>
+    <div class="svc-hero-content">
+      <div class="container">
+        <div class="svc-breadcrumb">
+          <a href={pathFor(locale, { page: 'home' })}>{p.breadcrumbHome}</a>
+          <span>›</span>
+          <a href={pathFor(locale, { page: 'services' })}>{p.breadcrumbServices}</a>
+          <span>›</span>
+          <span class="svc-breadcrumb-current">{data.title}</span>
+        </div>
+        <div class="svc-hero-icon"><Icon name={serviceIcon(specialty)} /></div>
+        <h1 id="svcTitle">{data.title}</h1>
+        <p class="svc-hero-sub">{data.subtitle}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CONTEÚDO PRINCIPAL ═══════════════ -->
+  <section class="svc-body">
+    <div class="container">
+      <div class="svc-body-grid">
+        <div>
+          <p class="svc-intro">{data.intro}</p>
+
+          <h2 class="svc-section-title">{data.topicsTitle}</h2>
+          <div class="svc-topics">
+            {data.topics.map((topic, i) => (
+              <div class="svc-topic fade-up">
+                <div class="svc-topic-icon"><Icon name={topicIcons[i]} /></div>
+                <div class="svc-topic-text"><strong>{topic.title}</strong> {topic.text}</div>
+              </div>
+            ))}
+          </div>
+
+          <h2 class="svc-section-title">{data.whoTitle}</h2>
+          <div class="svc-who">
+            {data.who.map((item) => <div class="svc-who-item fade-up">{item}</div>)}
+          </div>
+        </div>
+
+        <aside class="svc-sidebar">
+          <div class="svc-nav-box">
+            <h2>{p.others}</h2>
+            <div class="svc-nav-list">
+              {SERVICES.map((s) => (
+                <a href={pathFor(locale, { specialty: s.key })} class:list={['svc-nav-link', { active: s.key === specialty }]}>
+                  <span class="nav-icon"><Icon name={s.icon} /></span>
+                  <span>{t.specialties[s.key].title}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CTA BOTTOM ═══════════════ -->
+  <section class="svc-cta-bottom">
+    <div class="container">
+      <div class="svc-cta-bottom-inner">
+        <div>
+          <h2>{p.bottomTitle}</h2>
+          <p>{p.bottomText}</p>
+        </div>
+        <div class="svc-cta-btns">
+          <a href={SITE.whatsapp} target="_blank" class="btn btn-white">{p.cta}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Img from '../components/Img.astro';
+import { SITE, TEAM_PHOTOS } from '../data/site.ts';
+import { useTranslations, type Locale } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const a = t.about;
+---
+<Layout locale={locale} route={{ page: 'about' }} title={t.meta.about.title} description={t.meta.about.description}>
+  <section class="page-hero hero-sobre">
+    <div class="hero-sobre-overlay"></div>
+    <div class="container hero-sobre-content">
+      <h1>{a.heroTitle}</h1>
+      <p>{a.heroText}</p>
+    </div>
+  </section>
+
+  <section class="about-page">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-wrap fade-up">
+          <Img src="/img/clinica/detalhe-estante.webp" alt={a.imageAlt} priority />
+        </div>
+        <div class="fade-up delay-2 about-text">
+          <h2 class="section-title">{a.title} <span class="accent-word">{a.titleAccent}</span></h2>
+          {a.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="team-section" id="equipe">
+    <div class="container">
+      <h2 class="section-title text-center">{a.teamTitle}</h2>
+      <div class="team-grid fade-up">
+        {a.team.map((m, i) => (
+          <div class="team-card-premium">
+            <div class="team-photo">
+              <Img src={TEAM_PHOTOS[i]} alt={m.alt} />
+            </div>
+            <h3>{m.title}</h3>
+            <p>{m.bio}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container text-center">
+      <h2>{a.ctaTitle}</h2>
+      <p>{a.ctaText}</p>
+      <a href={SITE.whatsapp} target="_blank" class="btn btn-primary">{a.cta}</a>
+    </div>
+  </section>
+</Layout>

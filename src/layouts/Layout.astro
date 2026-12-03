@@ -3,9 +3,13 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactSection from '../components/ContactSection.astro';
 import Gallery from '../components/Gallery.astro';
-import { SITE } from '../data/site';
+import { SITE } from '../data/site.ts';
+import { useTranslations, alternatesFor, LOCALE_INFO, LOCALES, DEFAULT_LOCALE, type Locale, type Route } from '../i18n/index.ts';
 
 interface Props {
+  locale: Locale;
+  /** Página atual (null na 404). Define o endereço canônico e as versões nos outros idiomas. */
+  route: Route | null;
   title: string;
   description: string;
   /** Exibe a seção "Vamos conversar?" antes do rodapé (padrão: true) */
@@ -18,12 +22,18 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description, contact = true, styles = [], jsonLd = [], noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, SITE.url).href;
-const ogImage = new URL(SITE.ogImage, SITE.url).href;
+const { locale, route, title, description, contact = true, styles = [], jsonLd = [], noindex = false } = Astro.props;
+const t = useTranslations(locale);
+const abs = (path: string) => new URL(path, SITE.url).href;
+
+const canonical = abs(Astro.url.pathname);
+// Versões da mesma página nos outros idiomas (hreflang); x-default = português
+const alternates = route ? alternatesFor(route) : [];
+const xDefault = alternates.find((a) => a.locale === DEFAULT_LOCALE);
+const ogImage = abs(SITE.ogImage[locale]);
 ---
 <!doctype html>
-<html lang="pt-BR">
+<html lang={locale}>
   <head>
     <script is:inline async src="/js/gtm.js"></script>
     <meta charset="UTF-8" />
@@ -36,11 +46,14 @@ const ogImage = new URL(SITE.ogImage, SITE.url).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.locale} href={abs(a.path)} />)}
+    {!noindex && xDefault && <link rel="alternate" hreflang="x-default" href={abs(xDefault.path)} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <!-- Open Graph / Redes Sociais -->
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content={LOCALE_INFO[locale].ogLocale} />
+    {LOCALES.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={LOCALE_INFO[l].ogLocale} />)}
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
@@ -48,7 +61,7 @@ const ogImage = new URL(SITE.ogImage, SITE.url).href;
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={SITE.ogImageAlt} />
+    <meta property="og:image:alt" content={t.meta.ogImageAlt} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -56,7 +69,7 @@ const ogImage = new URL(SITE.ogImage, SITE.url).href;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content={SITE.ogImageAlt} />
+    <meta name="twitter:image:alt" content={t.meta.ogImageAlt} />
 
     <!-- Favicons (gerados a partir de public/img/logos/simbolo-affeto.svg) -->
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
@@ -77,14 +90,14 @@ const ogImage = new URL(SITE.ogImage, SITE.url).href;
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${SITE.gtmId}`} height="0" width="0" class="gtm-noscript"></iframe></noscript>
 
-    <Header />
+    <Header locale={locale} route={route} />
 
     <slot />
 
-    {contact && <ContactSection />}
+    {contact && <ContactSection locale={locale} />}
 
-    <Footer />
-    <Gallery />
+    <Footer locale={locale} />
+    <Gallery locale={locale} />
 
     <script is:inline src="/js/script.js?v=3"></script>
   </body>

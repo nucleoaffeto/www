@@ -1,0 +1,33 @@
+---
+// Rota única do site: gera todas as páginas nos três idiomas a partir de src/i18n/routes.ts
+// (ex.: /sobre/, /en/about/, /es/sobre-nosotros/). O conteúdo de cada página está em src/views/.
+import type { GetStaticPaths } from 'astro';
+import HomeView from '../views/HomeView.astro';
+import AboutView from '../views/AboutView.astro';
+import ServicesView from '../views/ServicesView.astro';
+import ContactView from '../views/ContactView.astro';
+import SpecialtyView from '../views/SpecialtyView.astro';
+import { allRoutes, toLocale } from '../i18n/index.ts';
+
+export const getStaticPaths = (() =>
+  allRoutes().map(({ locale, route, path }) => ({
+    // '/en/about/' → 'en/about'; a página inicial em português ('/') → undefined
+    params: { path: path.replace(/^\/|\/$/g, '') || undefined },
+    props: { locale, route },
+  }))) satisfies GetStaticPaths;
+
+const { locale, route } = Astro.props;
+
+// Garantia: o idioma que o Astro (i18n) identifica pelo endereço tem que ser o mesmo da tabela de rotas
+if (toLocale(Astro.currentLocale) !== locale) {
+  throw new Error(`Idioma inconsistente em ${Astro.url.pathname}: rota=${locale}, Astro.currentLocale=${Astro.currentLocale}`);
+}
+---
+{'page' in route ? (
+  route.page === 'home' ? <HomeView locale={locale} />
+  : route.page === 'about' ? <AboutView locale={locale} />
+  : route.page === 'services' ? <ServicesView locale={locale} />
+  : <ContactView locale={locale} />
+) : (
+  <SpecialtyView locale={locale} specialty={route.specialty} />
+)}
