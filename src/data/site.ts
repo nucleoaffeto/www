@@ -2,7 +2,9 @@ export const SITE = {
   name: 'Núcleo Affeto',
   url: 'https://nucleoaffeto.com',
   gtmId: 'GTM-PBJKNGCH', // também em public/js/gtm.js
-  ogImage: '/img/logos/logo-nucleo-affeto-horizontal-300x101.png',
+  // Imagem exibida ao compartilhar links (WhatsApp, redes sociais) — 1200x630
+  ogImage: '/img/compartilhamento/nucleo-affeto.jpg',
+  ogImageAlt: 'Núcleo Affeto — Núcleo de Neurodesenvolvimento em São José dos Campos',
   whatsapp: 'https://wa.me/5512988441266',
   phone: '(12) 98844-1266',
   phoneHref: 'tel:+5512988441266',
