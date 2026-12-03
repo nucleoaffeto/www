@@ -739,11 +739,6 @@ url('/img/clinica/profissional-estante.webp') center/cover no-repeat fixed;
   object-fit: contain;
   mix-blend-mode: multiply;
 }
-/* Aumentando o zoom do Medservice para cortar a borda branca da imagem */
-.conv-logo img[src*="medservice"] {
-  transform: scale(2.8);
-  transform-origin: center center;
-}
 .pill-tag:hover { background: rgba(255,255,255,.30); }
 
 /* ─── CONTATO ─── */
@@ -1097,29 +1092,6 @@ footer {
   .hero-btns { flex-direction: column; }
 }
 
-
-/* Float WhatsApp */
-.float-wa {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  background-color: #25d366;
-  color: #fff;
-  border-radius: 50%;
-  width: 60px;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-  z-index: 999;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.float-wa:hover {
-  transform: translateY(-4px) scale(1.05);
-  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
-  color: #fff;
-}
 
 /* =========================================
    ESTILOS - EQUIPE
