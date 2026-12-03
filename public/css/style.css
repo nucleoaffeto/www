@@ -245,13 +245,17 @@ ul { list-style: none; }
   padding: 72px 0;
 }
 .hero-text .eyebrow { margin-bottom: .75rem; }
-.hero-text h1 {
+.hero-text h1,
+.hero-text .hero-tagline {
+  font-family: 'Montserrat', sans-serif;
   font-size: clamp(2rem, 3.6vw, 3.2rem);
   font-weight: 800;
   color: var(--navy);
   line-height: 1.15;
   margin-bottom: 1.1rem;
 }
+/* Segunda frase do topo: mesma aparência do título, mas como parágrafo (só um <h1> por página) */
+.hero-text .hero-tagline { max-width: none; }
 .hero-text p {
   font-size: 1.05rem;
   color: var(--text-mid);
