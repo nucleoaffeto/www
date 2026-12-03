@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
 import { SITE } from '../data/site';
 ---
 <Layout
@@ -18,19 +19,19 @@ import { SITE } from '../data/site';
     <div class="container">
       <div class="srv-grid">
         <div class="srv-card srv-card-center fade-up delay-1">
-          <div class="srv-icon srv-icon-1">📍</div>
+          <div class="srv-icon srv-icon-line"><Icon name="pin" /></div>
           <h2>Localização</h2>
-          <p>Av. Dr. João Guilhermino,<br />429 5ºandar, sala 51 - Edifício<br />Saint James - Centro - Cep:<br />12210-907 - São José dos<br />Campos - SP</p>
+          <p>{SITE.address.street}<br />{SITE.address.unit}<br />{SITE.address.line2}<br />{SITE.address.city}<br />CEP {SITE.address.cep}</p>
         </div>
 
         <div class="srv-card srv-card-center fade-up delay-2">
-          <div class="srv-icon srv-icon-2">🕗</div>
+          <div class="srv-icon srv-icon-line"><Icon name="clock" /></div>
           <h2>Atendimento</h2>
-          <p>De Segunda a Sexta<br />Das 09h às 19h</p>
+          <p>De segunda a sexta-feira<br />Das 09h às 19h</p>
         </div>
 
         <div class="srv-card srv-card-center fade-up delay-3">
-          <div class="srv-icon srv-icon-3">📞</div>
+          <div class="srv-icon srv-icon-line"><Icon name="phone" /></div>
           <h2>Contato</h2>
           <p>E-mail:<br />{SITE.email}<br /><br />Telefone / WhatsApp:<br />{SITE.phone}</p>
         </div>

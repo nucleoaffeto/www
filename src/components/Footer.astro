@@ -7,7 +7,7 @@ import { SITE, SERVICES } from '../data/site';
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="logo-text">Núcleo <span>Affeto</span></div>
-        <p>Um núcleo de Neurodesenvolvimento dedicado ao bem-estar, desenvolvimento e saúde mental de crianças, adolescentes e adultos.</p>
+        <p>Um núcleo de neurodesenvolvimento dedicado ao bem-estar, desenvolvimento e saúde mental de crianças, adolescentes e adultos.</p>
         <div class="footer-socials">
           <a href={SITE.socials.facebook} class="fs-icon" aria-label="Facebook" target="_blank"><Icon name="facebook" /></a>
           <a href={SITE.socials.instagram} class="fs-icon" aria-label="Instagram" target="_blank"><Icon name="instagram" /></a>
@@ -17,11 +17,11 @@ import { SITE, SERVICES } from '../data/site';
       </div>
 
       <div class="footer-col">
-        <h2>Mapa do Site</h2>
+        <h2>Mapa do site</h2>
         <ul>
           <li><a href="/">Início</a></li>
-          <li><a href="/sobre/">A Clínica</a></li>
-          <li><a href="/sobre/#equipe">Nossa Equipe</a></li>
+          <li><a href="/sobre/">A clínica</a></li>
+          <li><a href="/sobre/#equipe">Nossa equipe</a></li>
           <li><a href="/servicos/">Especialidades</a></li>
           <li><a href="/contato/">Contato</a></li>
         </ul>
@@ -39,15 +39,15 @@ import { SITE, SERVICES } from '../data/site';
         <ul class="footer-contact">
           <li>
             <Icon name="mail" />
-            <span>{SITE.email}</span>
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           </li>
           <li>
             <Icon name="phone" />
-            {SITE.phone}
+            <a href={SITE.phoneHref}>{SITE.phone}</a>
           </li>
           <li>
             <Icon name="pin" />
-            <span>{SITE.address.line1}<br />{SITE.address.line2}<br />{SITE.address.city}<br />Cep: {SITE.address.cep}</span>
+            <span>{SITE.address.line1}<br />{SITE.address.line2}<br />{SITE.address.city}<br />CEP {SITE.address.cep}</span>
           </li>
         </ul>
       </div>

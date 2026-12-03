@@ -12,7 +12,7 @@ const { service, delay = 0, headingLevel = 3 } = Astro.props;
 const Heading = `h${headingLevel}`;
 ---
 <div class:list={['srv-card', 'fade-up', delay > 0 && `delay-${delay}`]}>
-  <div class:list={['srv-icon', service.iconClass]}>{service.icon}</div>
+  <div class="srv-icon srv-icon-line"><Icon name={service.icon} /></div>
   <Heading>{service.title}</Heading>
   <p>{service.description}</p>
   <a href={`/especialidade/${service.slug}/`} class="srv-link">

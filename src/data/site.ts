@@ -14,7 +14,9 @@ export const SITE = {
   phoneHref: 'tel:+5512988441266',
   email: 'contato@nucleoaffeto.com.br',
   address: {
-    line1: 'Av. Dr. João Guilhermino, 429 5°andar, sala 51',
+    street: 'Av. Dr. João Guilhermino, 429',
+    unit: '5º andar, sala 51',
+    line1: 'Av. Dr. João Guilhermino, 429, 5º andar, sala 51',
     line2: 'Edifício Saint James — Centro',
     city: 'São José dos Campos - SP',
     cep: '12210-907',
@@ -28,15 +30,15 @@ export const SITE = {
 
 export const NAV = [
   { href: '/', label: 'Início' },
-  { href: '/sobre/', label: 'A Clínica' },
+  { href: '/sobre/', label: 'A clínica' },
   { href: '/servicos/', label: 'Especialidades' },
   { href: '/contato/', label: 'Contato' },
 ];
 
 export interface Service {
   slug: string;
-  icon: string;
-  iconClass: string;
+  /** Ícone de linha (nome em src/components/Icon.astro) */
+  icon: 'bulb' | 'puzzle' | 'chat' | 'clipboard' | 'users' | 'search' | 'document' | 'refresh' | 'shield';
   title: string;
   short: string;
   description: string;
@@ -47,8 +49,7 @@ export interface Service {
 export const SERVICES: Service[] = [
   {
     slug: 'avaliacao-neuropsicologica',
-    icon: '🧠',
-    iconClass: 'srv-icon-1',
+    icon: 'bulb',
     title: 'Avaliação Neuropsicológica',
     short: 'Av. Neuropsicológica',
     description: 'Mapeamento completo das funções cognitivas para diagnóstico claro e plano de intervenção eficaz.',
@@ -57,8 +58,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'tdah-autismo',
-    icon: '🧩',
-    iconClass: 'srv-icon-2',
+    icon: 'puzzle',
     title: 'Investigação de Autismo, TDAH, TOD, Altas Habilidades, Transtornos de Aprendizagem e outros',
     short: 'TDAH e Autismo',
     description: 'Protocolos baseados em evidências para investigação aprofundada de condições do neurodesenvolvimento.',
@@ -67,8 +67,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'psicoterapia',
-    icon: '💬',
-    iconClass: 'srv-icon-3',
+    icon: 'chat',
     title: 'Psicoterapia infantil e adulto',
     short: 'Psicoterapia',
     description: 'Espaço seguro de escuta e acolhimento para o autoconhecimento e desenvolvimento emocional.',
@@ -77,8 +76,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'avaliacao-psicologica',
-    icon: '📋',
-    iconClass: 'srv-icon-4',
+    icon: 'clipboard',
     title: 'Avaliação Psicológica e Psicoprofissional',
     short: 'Av. Psicológica',
     description: 'Avaliações precisas para perfis profissionais, orientação vocacional e autoconhecimento.',
@@ -87,8 +85,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'adi-r',
-    icon: '⭐',
-    iconClass: 'srv-icon-1',
+    icon: 'users',
     title: 'Aplicação da Escala ADI-R',
     short: 'Escala ADI-R',
     description: 'Aplicação da Escala ADI-R (Autism Diagnostic Interview-Revised) com profissional certificada internacionalmente.',
@@ -97,8 +94,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'escala-labirinto',
-    icon: '🧩',
-    iconClass: 'srv-icon-5',
+    icon: 'search',
     title: 'Aplicação da Escala Labirinto',
     short: 'Escala Labirinto',
     description: 'Aplicação da Escala Labirinto para o Diagnóstico do Autismo, com profissional certificada.',
@@ -107,8 +103,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'avaliacao-concursos',
-    icon: '📝',
-    iconClass: 'srv-icon-2',
+    icon: 'document',
     title: 'Avaliação Psicológica para Concursos',
     short: 'Av. para Concursos',
     description: 'Laudo técnico para aprovação em etapas eliminatórias de concursos públicos e forças de segurança.',
@@ -116,8 +111,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'reabilitacao-cognitiva',
-    icon: '🔄',
-    iconClass: 'srv-icon-3',
+    icon: 'refresh',
     title: 'Reabilitação Cognitiva',
     short: 'Reabilitação Cognitiva',
     description: 'Intervenção terapêutica para restaurar funções cognitivas e ampliar a independência no dia a dia.',
@@ -125,8 +119,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'avaliacao-cirurgias',
-    icon: '⚕️',
-    iconClass: 'srv-icon-4',
+    icon: 'shield',
     title: 'Avaliação Psicológica para Cirurgias',
     short: 'Av. para Cirurgias',
     description: 'Avaliação exigida para procedimentos como cirurgia bariátrica, vasectomia, laqueadura e plásticas.',

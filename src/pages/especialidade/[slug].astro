@@ -17,7 +17,7 @@ const breadcrumb = breadcrumbSchema([
   { name: data.title, path: `/especialidade/${slug}/` },
 ]);
 ---
-<Layout title={`${data.title} — Núcleo Affeto`} description={data.subtitle} styles={['/css/especialidade.css']} jsonLd={[breadcrumb]}>
+<Layout title={`${data.title} | Núcleo Affeto`} description={data.subtitle} styles={['/css/especialidade.css']} jsonLd={[breadcrumb]}>
   <!-- ═══════════════ HERO ═══════════════ -->
   <section class="svc-hero" id="svcHero">
     <div class={`svc-hero-bg svc-bg-${slug}`} id="svcHeroBg"></div>
@@ -36,7 +36,7 @@ const breadcrumb = breadcrumbSchema([
         <p class="svc-hero-sub">{data.subtitle}</p>
         <a href="#agendamento" class="btn btn-primary">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-          Agendar Consulta
+          Agendar consulta
         </a>
       </div>
     </div>
@@ -77,7 +77,7 @@ const breadcrumb = breadcrumbSchema([
           </div>
 
           <div class="svc-nav-box">
-            <h2>Outras Especialidades</h2>
+            <h2>Outras especialidades</h2>
             <div class="svc-nav-list">
               {Object.entries(ESPECIALIDADES).map(([key, spec]) => (
                 <a href={`/especialidade/${key}/`} class:list={['svc-nav-link', { active: key === slug }]}>

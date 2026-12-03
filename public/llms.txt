@@ -27,7 +27,7 @@ A Affeto une rigor científico, experiência clínica e acolhimento. Cada avalia
 ## Páginas
 
 - [Início](https://nucleoaffeto.com/): apresentação da clínica, especialidades e atendimento com reembolso de convênios.
-- [A Clínica](https://nucleoaffeto.com/sobre/): história, abordagem e equipe de psicólogos.
+- [A clínica](https://nucleoaffeto.com/sobre/): história, abordagem e equipe de psicólogos.
 - [Especialidades](https://nucleoaffeto.com/servicos/): lista de todas as especialidades.
 - [Contato](https://nucleoaffeto.com/contato/): endereço, horário, telefone e mapa.
 
@@ -41,4 +41,4 @@ A Affeto une rigor científico, experiência clínica e acolhimento. Cada avalia
 
 ## Convênios
 
-Atendimento particular com suporte para solicitação de reembolso junto aos principais convênios, entre eles Unimed, SulAmérica, Bradesco Saúde, Porto Seguro e Medservice.
+Atendimento particular com suporte para solicitação de reembolso junto aos principais convênios, entre eles Unimed, SulAmérica, Bradesco Saúde, Porto Seguro e Mediservice.

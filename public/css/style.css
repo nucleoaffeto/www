@@ -633,6 +633,9 @@ ul { list-style: none; }
 .srv-icon-3  { background: #EAF8F0; }
 .srv-icon-4  { background: #F8EEF0; }
 .srv-icon-5  { background: #FFF5EA; }
+/* Ícone de linha na cor principal (em vez de emoji colorido) — mesmo estilo dos ícones de contato */
+.srv-icon-line { background: rgba(106,124,133,.10); color: var(--primary); }
+.srv-icon-line svg { width: 26px; height: 26px; }
 .srv-icon-6  { background: #EAF4F8; }
 .srv-card h2,
 .srv-card h3 {
