@@ -1,7 +1,7 @@
 export const SITE = {
   name: 'Núcleo Affeto',
   url: 'https://nucleoaffeto.com',
-  gtmId: 'GTM-W48K26HP',
+  gtmId: 'GTM-PBJKNGCH', // também em public/js/gtm.js
   ogImage: '/img/logos/logo-nucleo-affeto-horizontal-300x101.png',
   whatsapp: 'https://wa.me/5512988441266',
   phone: '(12) 98844-1266',
