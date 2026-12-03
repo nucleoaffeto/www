@@ -7,6 +7,7 @@ import AboutView from '../views/AboutView.astro';
 import ServicesView from '../views/ServicesView.astro';
 import ContactView from '../views/ContactView.astro';
 import SpecialtyView from '../views/SpecialtyView.astro';
+import OfflineView from '../views/OfflineView.astro';
 import { allRoutes, toLocale } from '../i18n/index.ts';
 
 export const getStaticPaths = (() =>
@@ -27,7 +28,8 @@ if (toLocale(Astro.currentLocale) !== locale) {
   route.page === 'home' ? <HomeView locale={locale} />
   : route.page === 'about' ? <AboutView locale={locale} />
   : route.page === 'services' ? <ServicesView locale={locale} />
-  : <ContactView locale={locale} />
+  : route.page === 'contact' ? <ContactView locale={locale} />
+  : <OfflineView locale={locale} />
 ) : (
   <SpecialtyView locale={locale} specialty={route.specialty} />
 )}

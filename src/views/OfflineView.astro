@@ -1,0 +1,36 @@
+---
+// Página exibida pelo service worker (public/sw.js) quando não há internet e a página pedida
+// ainda não foi visitada. Fica fora do Google (noindex) e do sitemap.
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, phoneFor } from '../data/site.ts';
+import { useTranslations, pathFor, type Locale } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const o = t.offline;
+---
+<Layout locale={locale} route={{ page: 'offline' }} title={o.title} description={o.description} contact={false} noindex>
+  <section class="page-hero hero-sobre offline-hero">
+    <div class="hero-sobre-overlay"></div>
+    <div class="container hero-sobre-content">
+      <h1>{o.heading}</h1>
+      <p>{o.text}</p>
+      <div class="cta-btns-center">
+        <button type="button" class="btn btn-primary" data-reload>{o.retry}</button>
+        <a href={SITE.phoneHref} class="btn btn-white">
+          <Icon name="phone" />
+          {o.call}: {phoneFor(locale)}
+        </a>
+        <a href={SITE.whatsapp} target="_blank" class="btn btn-wa">
+          <Icon name="whatsapp" size={16} />
+          {t.contactSection.whatsapp}
+        </a>
+      </div>
+      <p class="offline-home"><a href={pathFor(locale, { page: 'home' })}>{o.home}</a></p>
+    </div>
+  </section>
+</Layout>

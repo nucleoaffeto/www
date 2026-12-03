@@ -29,6 +29,8 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      // A página "sem conexão" (usada pelo service worker) não vai para o sitemap
+      filter: (page) => !/\/offline\/$/.test(page),
       serialize(item) {
         const links = alternatesByUrl.get(item.url);
         return links ? { ...item, links } : item;

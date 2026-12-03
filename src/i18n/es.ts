@@ -190,6 +190,15 @@ export const es: Dictionary = {
     servicesTitle: 'Nuestras',
     servicesTitleAccent: 'especialidades',
   },
+  offline: {
+    title: 'Sin conexión | Núcleo Affeto',
+    description: 'No tienes conexión a internet en este momento.',
+    heading: 'No tienes conexión a internet',
+    text: 'No se ha podido cargar esta página. Comprueba tu conexión e inténtalo de nuevo; las páginas que ya has visitado siguen disponibles.',
+    retry: 'Reintentar',
+    call: 'Llamar a la clínica',
+    home: 'Ir al inicio',
+  },
   specialty: {
     breadcrumbHome: 'Inicio',
     breadcrumbServices: 'Especialidades',

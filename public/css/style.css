@@ -1374,22 +1374,26 @@ address { font-style: normal; }
 .cway-link { display: block; transition: color .2s; }
 .cway-link:hover, .cway-link:focus-visible { color: var(--primary); }
 
-/* ─── Seletor de idioma (bandeiras no cabeçalho) ─── */
-.lang-switch { display: flex; align-items: center; gap: 10px; }
-.nav-links a.lang-flag {
+/* ─── Seletor de idioma (bandeiras no cabeçalho, fora do menu) ─── */
+.header-inner > nav { margin-left: auto; }   /* menu continua alinhado à direita, antes das bandeiras */
+.lang-switch { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.lang-flag {
   display: inline-flex;
   line-height: 0;
   opacity: .5;
   transition: opacity .2s, transform .2s;
 }
-.nav-links a.lang-flag::after { display: none; }
-.nav-links a.lang-flag:hover,
-.nav-links a.lang-flag:focus-visible { opacity: 1; transform: translateY(-1px); }
-.nav-links a.lang-flag.active { opacity: 1; }
+.lang-flag:hover,
+.lang-flag:focus-visible { opacity: 1; transform: translateY(-1px); }
+.lang-flag.active { opacity: 1; }
 .lang-flag svg {
   width: 24px; height: 16px;
   border-radius: 3px;
   box-shadow: 0 0 0 1px rgba(28,43,53,.15);
+}
+@media (max-width: 768px) {
+  .header-inner { gap: 14px; }
+  .lang-switch { gap: 8px; }
 }
 
 /* Texto lido apenas por leitores de tela */
@@ -1402,3 +1406,8 @@ address { font-style: normal; }
 /* 404: linha com links em inglês e espanhol */
 .hero-sobre-content .not-found-others { font-size: .9rem; margin-top: .25rem; }
 .not-found-others a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Página "sem conexão" (service worker) */
+.offline-hero .cta-btns-center .btn-white svg { width: 16px; height: 16px; }
+.hero-sobre-content .offline-home { margin-top: 1.5rem; font-size: .9rem; }
+.offline-home a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

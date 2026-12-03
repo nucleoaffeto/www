@@ -1,5 +1,23 @@
 # Changelog
 
+## Não lançado
+
+### App instalável (PWA) e modo offline
+- Manifesto completo (`display: standalone`, `start_url`, `scope`, `id`, descrição, telas de instalação) — o Chrome
+  passa a oferecer "Instalar app"; no iPhone, "Adicionar à Tela de Início" abre sem a barra do Safari.
+- Ícones separados: redondos (`icon-192/512.png`) e com margem para o Android (`icon-maskable-192/512.png`).
+- Service worker (`public/sw.js`): internet primeiro para páginas, CSS e JS; imagens da cópia guardada com
+  atualização em segundo plano; páginas visitadas funcionam sem internet.
+- Página "sem conexão" nos três idiomas (`/offline/`, `/en/offline/`, `/es/offline/`), com botões para tentar de
+  novo, ligar (funciona offline) e WhatsApp; fora do Google e do sitemap.
+
+### Cabeçalho e cache
+- Bandeiras de idioma fora do menu: no celular ficam visíveis na barra do topo, ao lado do botão do menu.
+- Bandeiras com tamanho declarado no próprio SVG (24×16): não ficam mais gigantes quando o navegador usa um CSS
+  antigo em cache (o servidor mantém CSS/JS em cache por até 4 horas).
+- CSS e JS com a versão do conteúdo no endereço (`style.css?v=…`, calculada no build por `src/utils/asset.ts`):
+  o navegador baixa a versão nova assim que o arquivo muda.
+
 ## v1.1.1 — 2026-12-02
 
 Correções de validação HTML/CSS (W3C). Site em produção em https://nucleoaffeto.com.

@@ -190,6 +190,15 @@ export const en: Dictionary = {
     servicesTitle: 'Our',
     servicesTitleAccent: 'specialties',
   },
+  offline: {
+    title: 'Offline | Núcleo Affeto',
+    description: 'You are currently offline.',
+    heading: 'You are offline',
+    text: 'This page could not be loaded right now. Check your connection and try again — pages you have already visited are still available.',
+    retry: 'Try again',
+    call: 'Call the clinic',
+    home: 'Go to the home page',
+  },
   specialty: {
     breadcrumbHome: 'Home',
     breadcrumbServices: 'Specialties',

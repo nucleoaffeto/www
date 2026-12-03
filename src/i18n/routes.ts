@@ -25,13 +25,15 @@ export const LOCALE_INFO: Record<Locale, {
   'es-ES': { prefix: 'es', label: 'Español', flag: 'es', ogLocale: 'es_ES', mapLang: 'es' },
 };
 
-export type PageKey = 'home' | 'about' | 'services' | 'contact';
+/** 'offline' = página exibida pelo service worker quando não há internet (fora do sitemap e do Google). */
+export type PageKey = 'home' | 'about' | 'services' | 'contact' | 'offline';
 
 const PAGE_SLUGS: Record<PageKey, Record<Locale, string>> = {
   home: { 'pt-BR': '', 'en-US': '', 'es-ES': '' },
   about: { 'pt-BR': 'sobre', 'en-US': 'about', 'es-ES': 'sobre-nosotros' },
   services: { 'pt-BR': 'servicos', 'en-US': 'services', 'es-ES': 'servicios' },
   contact: { 'pt-BR': 'contato', 'en-US': 'contact', 'es-ES': 'contacto' },
+  offline: { 'pt-BR': 'offline', 'en-US': 'offline', 'es-ES': 'offline' },
 };
 
 const SPECIALTY_BASE: Record<Locale, string> = { 'pt-BR': 'especialidade', 'en-US': 'specialty', 'es-ES': 'especialidad' };

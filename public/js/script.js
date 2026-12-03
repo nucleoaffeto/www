@@ -208,3 +208,15 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     }
   });
 });
+
+// ─── Página "sem conexão": botão Tentar novamente ─
+document.querySelectorAll('[data-reload]').forEach((btn) => {
+  btn.addEventListener('click', () => window.location.reload());
+});
+
+// ─── App instalável / modo offline (public/sw.js) ─
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}

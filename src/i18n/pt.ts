@@ -190,6 +190,15 @@ export const pt = {
     servicesTitle: 'Nossas',
     servicesTitleAccent: 'especialidades',
   },
+  offline: {
+    title: 'Sem conexão | Núcleo Affeto',
+    description: 'Você está sem internet no momento.',
+    heading: 'Você está sem internet',
+    text: 'Não foi possível carregar esta página agora. Verifique sua conexão e tente novamente — as páginas que você já visitou continuam disponíveis.',
+    retry: 'Tentar novamente',
+    call: 'Ligar para a clínica',
+    home: 'Ir para o início',
+  },
   specialty: {
     breadcrumbHome: 'Início',
     breadcrumbServices: 'Especialidades',

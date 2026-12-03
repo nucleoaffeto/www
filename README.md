@@ -81,6 +81,25 @@ O site tem três idiomas, com o i18n do Astro (`astro.config.mjs`):
 - **Equipe (página Sobre):** textos em `about.team` (`src/i18n/*.ts`), fotos em `TEAM_PHOTOS` (`src/data/site.ts`)
 - **Verificar no Google Search Console:** cole o código em `googleSiteVerification` (`src/data/site.ts`), ou verifique pelo Google Tag Manager
 
+## App instalável (PWA) e modo offline
+
+O site pode ser instalado como app no celular e no computador:
+
+| Aparelho | Como instalar |
+|---|---|
+| Android (Chrome) | aviso "Adicionar à tela inicial" ou menu ⋮ → **Instalar app** |
+| Computador (Chrome/Edge) | ícone de instalar na barra de endereço |
+| iPhone/iPad (Safari) | Compartilhar → **Adicionar à Tela de Início** |
+
+- **`public/site.webmanifest`**: nome, cores, ícones (`icon-*.png` redondos e `icon-maskable-*.png` com margem
+  para o Android recortar) e as telas mostradas na instalação (`public/img/app/`).
+- **`public/sw.js`** (service worker): páginas, CSS e JS sempre vêm da internet quando há conexão; a cópia guardada
+  só é usada offline. Sem internet, páginas já visitadas abrem normalmente e as demais mostram a página
+  "sem conexão" no idioma do endereço (`/offline/`, `/en/offline/`, `/es/offline/`, fora do Google e do sitemap).
+- **Ao mudar a lista `PRECACHE_URLS` ou as páginas offline**, aumente `VERSION` em `public/sw.js`.
+- CSS e JS são carregados com a versão do conteúdo no endereço (`style.css?v=…`, calculada no build por
+  `src/utils/asset.ts`): ao mudar o arquivo, o navegador baixa a versão nova mesmo com cache. Não há nada a atualizar à mão.
+
 ## Publicação
 
 Cada push na `main` dispara o workflow `.github/workflows/deploy.yml`, que faz o build e publica no GitHub Pages

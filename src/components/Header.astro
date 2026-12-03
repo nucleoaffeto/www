@@ -42,25 +42,25 @@ const languages = (route ? alternatesFor(route) : alternatesFor({ page: 'home' }
           <li>
             <a href={pathFor(locale, { page: 'contact' })} class="btn btn-primary btn-sm">{t.nav.cta}</a>
           </li>
-          <li>
-            <div class="lang-switch" role="group" aria-label={t.nav.language}>
-            {languages.map((l) => (
-              <a
-                href={l.path}
-                hreflang={l.locale}
-                lang={l.locale}
-                title={l.label}
-                class:list={['lang-flag', { active: l.locale === locale }]}
-                aria-current={l.locale === locale ? 'true' : undefined}
-              >
-                <Flag code={l.flag} />
-                <span class="sr-only">{l.label}</span>
-              </a>
-            ))}
-            </div>
-          </li>
         </ul>
       </nav>
+
+      <!-- Troca de idioma: fora do menu, para ficar visível também no celular -->
+      <div class="lang-switch" role="group" aria-label={t.nav.language}>
+      {languages.map((l) => (
+        <a
+          href={l.path}
+          hreflang={l.locale}
+          lang={l.locale}
+          title={l.label}
+          class:list={['lang-flag', { active: l.locale === locale }]}
+          aria-current={l.locale === locale ? 'true' : undefined}
+        >
+          <Flag code={l.flag} />
+          <span class="sr-only">{l.label}</span>
+        </a>
+      ))}
+      </div>
 
       <button class="hamburger" id="hamburger" aria-label={t.nav.menu}>
         <span></span><span></span><span></span>

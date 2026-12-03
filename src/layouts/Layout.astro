@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import ContactSection from '../components/ContactSection.astro';
 import Gallery from '../components/Gallery.astro';
 import { SITE } from '../data/site.ts';
+import { asset } from '../utils/asset.ts';
 import { useTranslations, alternatesFor, LOCALE_INFO, LOCALES, DEFAULT_LOCALE, type Locale, type Route } from '../i18n/index.ts';
 
 interface Props {
@@ -35,7 +36,7 @@ const ogImage = abs(SITE.ogImage[locale]);
 <!doctype html>
 <html lang={locale}>
   <head>
-    <script is:inline async src="/js/gtm.js"></script>
+    <script is:inline async src={asset('/js/gtm.js')}></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
@@ -74,14 +75,20 @@ const ogImage = abs(SITE.ogImage[locale]);
     <!-- Favicons (gerados a partir de public/img/logos/simbolo-affeto.svg) -->
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- App instalável (PWA): manifesto em /site.webmanifest, modo offline em /sw.js -->
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#5D747F" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <!-- iPhone/iPad: "Adicionar à Tela de Início" abre sem a barra do Safari, com o nome "Affeto" -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Affeto" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Open+Sans:wght@400;500;600&display=swap" />
-    <link rel="stylesheet" href="/css/style.css" />
-    {styles.map((href) => <link rel="stylesheet" href={href} />)}
+    <link rel="stylesheet" href={asset('/css/style.css')} />
+    {styles.map((href) => <link rel="stylesheet" href={asset(href)} />)}
 
     <!-- Dados estruturados para buscadores: é JSON (dado), não código JavaScript -->
     {jsonLd.map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />)}
@@ -99,6 +106,6 @@ const ogImage = abs(SITE.ogImage[locale]);
     <Footer locale={locale} />
     <Gallery locale={locale} />
 
-    <script is:inline src="/js/script.js?v=3"></script>
+    <script is:inline src={asset('/js/script.js')}></script>
   </body>
 </html>
