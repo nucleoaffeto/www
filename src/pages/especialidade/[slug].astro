@@ -49,7 +49,7 @@ const breadcrumb = breadcrumbSchema([
         <div>
           <p class="svc-intro">{data.intro}</p>
 
-          <h3 class="svc-section-title">{data.topicsTitle}</h3>
+          <h2 class="svc-section-title">{data.topicsTitle}</h2>
           <div class="svc-topics">
             {data.topics.map((t) => (
               <div class="svc-topic fade-up">
@@ -59,7 +59,7 @@ const breadcrumb = breadcrumbSchema([
             ))}
           </div>
 
-          <h3 class="svc-section-title">{data.whoTitle}</h3>
+          <h2 class="svc-section-title">{data.whoTitle}</h2>
           <div class="svc-who">
             {data.who.map((item) => <div class="svc-who-item fade-up">{item}</div>)}
           </div>
@@ -68,7 +68,7 @@ const breadcrumb = breadcrumbSchema([
         <aside class="svc-sidebar">
           <div class="svc-cta-box" id="agendamento">
             <div class="svc-cta-icon">📅</div>
-            <h3>Pronto para começar?</h3>
+            <h2>Pronto para começar?</h2>
             <p>Entre em contato e nossa equipe irá orientá-lo sobre os próximos passos.</p>
             <a href={SITE.whatsapp} target="_blank" class="btn btn-wa">
               <Icon name="whatsapp" size={15} />
@@ -77,7 +77,7 @@ const breadcrumb = breadcrumbSchema([
           </div>
 
           <div class="svc-nav-box">
-            <h4>Outras Especialidades</h4>
+            <h2>Outras Especialidades</h2>
             <div class="svc-nav-list">
               {Object.entries(ESPECIALIDADES).map(([key, spec]) => (
                 <a href={`/especialidade/${key}/`} class:list={['svc-nav-link', { active: key === slug }]}>

@@ -20,7 +20,7 @@ import { SITE, SERVICES } from '../data/site';
   <section class="services-list">
     <div class="container">
       <div class="srv-grid">
-        {SERVICES.map((s, i) => <ServiceCard service={s} delay={i % 6} />)}
+        {SERVICES.map((s, i) => <ServiceCard service={s} delay={i % 6} headingLevel={2} />)}
       </div>
     </div>
   </section>

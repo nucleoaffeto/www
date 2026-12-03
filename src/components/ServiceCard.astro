@@ -5,12 +5,15 @@ import type { Service } from '../data/site';
 interface Props {
   service: Service;
   delay?: number;
+  /** Nível do título do cartão: 3 quando a lista está sob um <h2> (padrão), 2 quando está direto sob o <h1> */
+  headingLevel?: 2 | 3;
 }
-const { service, delay = 0 } = Astro.props;
+const { service, delay = 0, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}`;
 ---
 <div class:list={['srv-card', 'fade-up', delay > 0 && `delay-${delay}`]}>
   <div class:list={['srv-icon', service.iconClass]}>{service.icon}</div>
-  <h3>{service.title}</h3>
+  <Heading>{service.title}</Heading>
   <p>{service.description}</p>
   <a href={`/especialidade/${service.slug}/`} class="srv-link">
     Saiba mais

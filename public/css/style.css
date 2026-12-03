@@ -426,7 +426,7 @@ ul { list-style: none; }
   justify-content: space-between;
   margin-bottom: 28px;
 }
-.gallery-modal-header h3 {
+.gallery-modal-header h2 {
   font-family: 'Montserrat', sans-serif;
   font-size: 1.3rem;
   font-weight: 800;
@@ -634,6 +634,7 @@ ul { list-style: none; }
 .srv-icon-4  { background: #F8EEF0; }
 .srv-icon-5  { background: #FFF5EA; }
 .srv-icon-6  { background: #EAF4F8; }
+.srv-card h2,
 .srv-card h3 {
   font-family: 'Montserrat', sans-serif;
   font-size: 1rem;
@@ -799,7 +800,7 @@ footer {
   font-size: .9rem;
 }
 .fs-icon:hover { background: var(--primary); color: #fff; }
-.footer-col h4 {
+.footer-col h2 {
   font-family: 'Montserrat', sans-serif;
   font-size: .75rem;
   font-weight: 700;

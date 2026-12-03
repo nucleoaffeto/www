@@ -17,7 +17,7 @@ import { SITE, SERVICES } from '../data/site';
       </div>
 
       <div class="footer-col">
-        <h4>Mapa do Site</h4>
+        <h2>Mapa do Site</h2>
         <ul>
           <li><a href="/">Início</a></li>
           <li><a href="/sobre/">A Clínica</a></li>
@@ -28,14 +28,14 @@ import { SITE, SERVICES } from '../data/site';
       </div>
 
       <div class="footer-col">
-        <h4>Especialidades</h4>
+        <h2>Especialidades</h2>
         <ul>
           {SERVICES.map((s) => <li><a href={`/especialidade/${s.slug}/`}>{s.short}</a></li>)}
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Contato</h4>
+        <h2>Contato</h2>
         <ul class="footer-contact">
           <li>
             <Icon name="mail" />
