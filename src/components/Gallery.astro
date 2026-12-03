@@ -37,7 +37,7 @@ const t = useTranslations(locale).gallery;
   <button class="lb-nav lb-prev" id="lbPrev" data-lightbox-nav="-1" aria-label={t.prev}>‹</button>
   <button class="lb-nav lb-next" id="lbNext" data-lightbox-nav="1" aria-label={t.next}>›</button>
   <div class="lightbox-img-wrap">
-    <img class="lightbox-img" id="lightboxImg" alt={t.photo} />
+    <img class="lightbox-img" id="lightboxImg" src={GALLERY_IMAGES[0]} alt={t.alts[0]} loading="lazy" decoding="async" />
   </div>
   <p class="lightbox-counter" id="lbCounter">1 / {GALLERY_IMAGES.length}</p>
 </div>

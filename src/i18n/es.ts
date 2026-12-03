@@ -64,7 +64,6 @@ export const es: Dictionary = {
     closeViewer: 'Cerrar',
     prev: 'Anterior',
     next: 'Siguiente',
-    photo: 'Foto de la clínica',
     alts: [
       'Profesional junto a una estantería',
       'Sala de espera con sillones azules',

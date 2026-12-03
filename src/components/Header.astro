@@ -42,7 +42,8 @@ const languages = (route ? alternatesFor(route) : alternatesFor({ page: 'home' }
           <li>
             <a href={pathFor(locale, { page: 'contact' })} class="btn btn-primary btn-sm">{t.nav.cta}</a>
           </li>
-          <li class="lang-switch" role="group" aria-label={t.nav.language}>
+          <li>
+            <div class="lang-switch" role="group" aria-label={t.nav.language}>
             {languages.map((l) => (
               <a
                 href={l.path}
@@ -56,6 +57,7 @@ const languages = (route ? alternatesFor(route) : alternatesFor({ page: 'home' }
                 <span class="sr-only">{l.label}</span>
               </a>
             ))}
+            </div>
           </li>
         </ul>
       </nav>

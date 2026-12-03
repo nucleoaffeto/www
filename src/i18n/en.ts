@@ -64,7 +64,6 @@ export const en: Dictionary = {
     closeViewer: 'Close',
     prev: 'Previous',
     next: 'Next',
-    photo: 'Photo of the clinic',
     alts: [
       'Professional next to a bookshelf',
       'Waiting room with blue armchairs',

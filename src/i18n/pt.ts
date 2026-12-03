@@ -64,7 +64,6 @@ export const pt = {
     closeViewer: 'Fechar',
     prev: 'Anterior',
     next: 'Próxima',
-    photo: 'Foto da clínica',
     alts: [
       'Profissional com estante',
       'Sala de espera com poltronas azuis',
