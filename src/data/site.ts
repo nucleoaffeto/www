@@ -22,9 +22,9 @@ export const SITE = {
 
 export const NAV = [
   { href: '/', label: 'Início' },
-  { href: '/sobre', label: 'A Clínica' },
-  { href: '/servicos', label: 'Especialidades' },
-  { href: '/contato', label: 'Contato' },
+  { href: '/sobre/', label: 'A Clínica' },
+  { href: '/servicos/', label: 'Especialidades' },
+  { href: '/contato/', label: 'Contato' },
 ];
 
 export interface Service {

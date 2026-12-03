@@ -27,7 +27,7 @@ const breadcrumb = breadcrumbSchema([
         <div class="svc-breadcrumb">
           <a href="/">Início</a>
           <span>›</span>
-          <a href="/servicos">Especialidades</a>
+          <a href="/servicos/">Especialidades</a>
           <span>›</span>
           <span class="svc-breadcrumb-current">{data.title}</span>
         </div>
@@ -80,7 +80,7 @@ const breadcrumb = breadcrumbSchema([
             <h4>Outras Especialidades</h4>
             <div class="svc-nav-list">
               {Object.entries(ESPECIALIDADES).map(([key, spec]) => (
-                <a href={`/especialidade/${key}`} class:list={['svc-nav-link', { active: key === slug }]}>
+                <a href={`/especialidade/${key}/`} class:list={['svc-nav-link', { active: key === slug }]}>
                   <span class="nav-icon">{spec.icon}</span>
                   <span>{spec.title}</span>
                 </a>

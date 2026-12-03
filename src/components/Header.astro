@@ -2,8 +2,10 @@
 import { NAV } from '../data/site';
 import Img from './Img.astro';
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+// Links do menu terminam com "/" (ex.: /sobre/); as páginas de especialidade contam como "Especialidades".
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path.startsWith(href) || (href === '/servicos/' && path.startsWith('/especialidade/'));
 ---
 <header id="header">
   <div class="container">
@@ -19,7 +21,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
             <li><a href={item.href} class:list={[{ active: isActive(item.href) }]}>{item.label}</a></li>
           ))}
           <li>
-            <a href="/contato" class="btn btn-primary btn-sm">Agendar Consulta</a>
+            <a href="/contato/" class="btn btn-primary btn-sm">Agendar Consulta</a>
           </li>
         </ul>
       </nav>
