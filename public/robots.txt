@@ -1,0 +1,10 @@
+# Núcleo Affeto — https://nucleoaffeto.com
+# Todo o conteúdo do site é público e pode ser indexado.
+
+User-agent: *
+Allow: /
+
+# Gerado automaticamente no build pelo @astrojs/sitemap
+Sitemap: https://nucleoaffeto.com/sitemap-index.xml
+
+# Resumo do site para modelos de linguagem (IA): https://nucleoaffeto.com/llms.txt
