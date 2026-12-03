@@ -2,6 +2,10 @@ export const SITE = {
   name: 'Núcleo Affeto',
   url: 'https://nucleoaffeto.com',
   gtmId: 'GTM-PBJKNGCH', // também em public/js/gtm.js
+  // Google Search Console — cole aqui só o valor do content da tag de verificação
+  // (<meta name="google-site-verification" content="ESTE_VALOR">). Vazio = tag não é gerada.
+  // Alternativa sem código: verificar pelo Google Tag Manager (método "Google Tag Manager" no Search Console).
+  googleSiteVerification: '',
   // Imagem exibida ao compartilhar links (WhatsApp, redes sociais) — 1200x630
   ogImage: '/img/compartilhamento/nucleo-affeto.jpg',
   ogImageAlt: 'Núcleo Affeto — Núcleo de Neurodesenvolvimento em São José dos Campos',

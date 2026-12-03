@@ -54,6 +54,7 @@ ficam em `src/data/schema.ts` e são passados ao `Layout` via `jsonLd={[...]}`.
 - **Editar o texto de uma especialidade:** `src/data/especialidades.ts`
 - **Adicionar uma especialidade:** inclua-a em `SERVICES` (`site.ts`) e em `ESPECIALIDADES` (`especialidades.ts`) com o mesmo `slug`, e a imagem de fundo `.svc-bg-<slug>` em `public/css/especialidade.css`
 - **Equipe (página Sobre):** `src/pages/sobre.astro`
+- **Verificar no Google Search Console:** cole o código em `googleSiteVerification` (`src/data/site.ts`), ou verifique pelo Google Tag Manager
 
 ## Publicação
 

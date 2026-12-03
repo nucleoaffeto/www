@@ -32,6 +32,7 @@ const ogImage = new URL(SITE.ogImage, SITE.url).href;
     <meta name="generator" content={Astro.generator} />
     <!-- Verificação do site no Bing Webmaster Tools -->
     <meta name="msvalidate.01" content="E1B4F5BD1B6EDD693545DF3C1FB35D33" />
+    {SITE.googleSiteVerification && <meta name="google-site-verification" content={SITE.googleSiteVerification} />}
 
     <title>{title}</title>
     <meta name="description" content={description} />
