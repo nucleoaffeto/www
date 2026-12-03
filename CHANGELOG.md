@@ -1,6 +1,8 @@
 # Changelog
 
-## Não lançado
+## v1.2.0 — 2026-12-03
+
+Site instalável como app (PWA), com modo offline, e bandeiras de idioma visíveis no celular.
 
 ### App instalável (PWA) e modo offline
 - Manifesto completo (`display: standalone`, `start_url`, `scope`, `id`, descrição, telas de instalação) — o Chrome
