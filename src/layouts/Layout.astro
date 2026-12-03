@@ -3,7 +3,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactSection from '../components/ContactSection.astro';
 import Gallery from '../components/Gallery.astro';
-import Icon from '../components/Icon.astro';
 import { SITE } from '../data/site';
 
 interface Props {
@@ -88,9 +87,5 @@ const ogImage = new URL(SITE.ogImage, SITE.url).href;
     <Gallery />
 
     <script is:inline src="/js/script.js?v=3"></script>
-
-    <a href={SITE.whatsapp} class="float-wa joinchat__button__open" target="_blank" aria-label="Fale conosco no WhatsApp">
-      <Icon name="whatsapp-full" size={35} />
-    </a>
   </body>
 </html>
