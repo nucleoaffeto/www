@@ -1385,3 +1385,8 @@ footer {
 
 .map-section { width: 100%; height: 400px; }
 .map-section iframe { border: 0; width: 100%; height: 100%; display: block; }
+
+/* Contato: <address> sem o itálico padrão do navegador; links com a mesma aparência do texto */
+address { font-style: normal; }
+.cway-link { display: block; transition: color .2s; }
+.cway-link:hover, .cway-link:focus-visible { color: var(--primary); }

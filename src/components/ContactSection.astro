@@ -16,19 +16,19 @@ import { SITE } from '../data/site';
         </a>
       </div>
 
-      <div class="fade-up delay-2">
+      <address class="contact-address fade-up delay-2">
         <div class="cway">
           <div class="cway-icon"><Icon name="mail" /></div>
           <div>
             <div class="cway-label">E-mail</div>
-            <div class="cway-val">{SITE.email}</div>
+            <a class="cway-val cway-link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
           </div>
         </div>
         <div class="cway">
           <div class="cway-icon"><Icon name="phone" /></div>
           <div>
             <div class="cway-label">Telefone / WhatsApp</div>
-            <div class="cway-val">{SITE.phone}</div>
+            <a class="cway-val cway-link" href={SITE.phoneHref}>{SITE.phone}</a>
           </div>
         </div>
         <div class="cway">
@@ -38,7 +38,7 @@ import { SITE } from '../data/site';
             <div class="cway-val">{SITE.address.line1}<br />{SITE.address.line2}<br />{SITE.address.city} | Cep: {SITE.address.cep}</div>
           </div>
         </div>
-      </div>
+      </address>
     </div>
   </div>
 </section>

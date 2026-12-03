@@ -5,6 +5,7 @@ export const SITE = {
   ogImage: '/img/logos/logo-nucleo-affeto-horizontal-300x101.png',
   whatsapp: 'https://wa.me/5512988441266',
   phone: '(12) 98844-1266',
+  phoneHref: 'tel:+5512988441266',
   email: 'contato@nucleoaffeto.com.br',
   address: {
     line1: 'Av. Dr. João Guilhermino, 429 5°andar, sala 51',
