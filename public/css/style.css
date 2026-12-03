@@ -576,12 +576,13 @@ ul { list-style: none; }
 .pillar-item:hover { background: var(--accent-lt); }
 .pi-icon {
   width: 34px; height: 34px;
-  background: linear-gradient(135deg, var(--accent-lt), var(--accent));
+  background: rgba(106,124,133,.10); /* mesmo estilo dos ícones de linha (.srv-icon-line) */
+  color: var(--primary);
   border-radius: 8px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 1rem;
   flex-shrink: 0;
 }
+.pi-icon svg { width: 18px; height: 18px; }
 .pi-title {
   font-family: 'Montserrat', sans-serif;
   font-weight: 700;

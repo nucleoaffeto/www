@@ -14,10 +14,10 @@ const photos = [
   { cls: 'aph-short', src: '/img/clinica/foto-da-clinica-2.webp', alt: 'Sala de atendimento do Núcleo Affeto', imgCls: 'aph-img-top' },
 ];
 
-const pillars = [
-  { icon: '💚', title: 'Cuidado personalizado', desc: 'Cada paciente é único. Adaptamos o atendimento ao seu ritmo e necessidades.' },
-  { icon: '🏅', title: 'Excelência técnica', desc: 'Protocolos baseados em evidências e profissionais certificados internacionalmente.' },
-  { icon: '🤝', title: 'Vínculo terapêutico', desc: 'Construímos relações de confiança e parceria em cada etapa da jornada.' },
+const pillars: { icon: 'heart' | 'badge' | 'link'; title: string; desc: string }[] = [
+  { icon: 'heart', title: 'Cuidado personalizado', desc: 'Cada paciente é único. Adaptamos o atendimento ao seu ritmo e necessidades.' },
+  { icon: 'badge', title: 'Excelência técnica', desc: 'Protocolos baseados em evidências e profissionais certificados internacionalmente.' },
+  { icon: 'link', title: 'Vínculo terapêutico', desc: 'Construímos relações de confiança e parceria em cada etapa da jornada.' },
 ];
 
 const convenios = [
@@ -98,7 +98,7 @@ const convenios = [
           <ul class="pillar-list">
             {pillars.map((p) => (
               <li class="pillar-item">
-                <div class="pi-icon">{p.icon}</div>
+                <div class="pi-icon"><Icon name={p.icon} /></div>
                 <div>
                   <div class="pi-title">{p.title}</div>
                   <div class="pi-desc">{p.desc}</div>
